@@ -496,6 +496,11 @@ nav.main a { font-size: 1rem; }
 .form-msg.ok { background: var(--germ); color: var(--verde); font-weight: 700; }
 .form-msg.err { background: var(--rosa); color: var(--verde); font-weight: 700; }
 footer.site .inst a { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding-block: 6px; display: inline-block; }
+
+.social { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.social a { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; border: 1.5px solid currentColor; font-weight: 700; font-size: .92rem; text-decoration: none; color: inherit; }
+.social a:hover { background: var(--calce); color: var(--verde); border-color: var(--calce); }
+footer.site .social { flex-direction: column; align-items: flex-start; }
 </style>
 <script>
 (function () { try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); } catch (e) {} })();
@@ -548,6 +553,12 @@ footer.site .inst a { color: inherit; text-decoration: underline; text-underline
         <p>Raccontaci chi sei, la tua idea e come immagini una possibile collaborazione. Se hai individuato un bando, indicaci anche il link e la scadenza. Valuteremo le proposte in funzione della coerenza con la nostra missione e delle capacità dell’associazione.</p>
         <p style="margin: 0">Preferisci l’email? Scrivi a:</p>
         <div class="mail-box"><code>info@reveritalia.org</code><button class="copy-btn" type="button" data-copy="info@reveritalia.org" aria-live="polite">Copia</button></div>
+        <p style="margin: 8px 0 0">Seguici anche sui social:</p>
+        <ul class="social on-dark">
+          <li><a href="https://www.instagram.com/re.ver_ngo" target="_blank" rel="noopener" aria-label="RE.VER su Instagram (si apre in una nuova scheda)">Instagram <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.facebook.com/people/Rever-Ets/61597088520513/" target="_blank" rel="noopener" aria-label="RE.VER su Facebook (si apre in una nuova scheda)">Facebook <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/company/rever-ngo/" target="_blank" rel="noopener" aria-label="RE.VER su LinkedIn (si apre in una nuova scheda)">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        </ul>
       </div>
       <form class="contact form-card" id="contact-form" action="https://formspree.io/f/mdezkypy" method="POST" novalidate>
         <input type="hidden" name="_subject" value="Nuovo messaggio dal sito reveritalia.org">
@@ -594,7 +605,11 @@ footer.site .inst a { color: inherit; text-decoration: underline; text-underline
       </div>
       <div>
         <h4>Seguici</h4>
-        <ul><li><a href="https://www.instagram.com/re.ver_ngo" target="_blank" rel="noopener">Instagram @re.ver_ngo</a></li></ul>
+        <ul class="social">
+          <li><a href="https://www.instagram.com/re.ver_ngo" target="_blank" rel="noopener" aria-label="RE.VER su Instagram (si apre in una nuova scheda)">Instagram <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.facebook.com/people/Rever-Ets/61597088520513/" target="_blank" rel="noopener" aria-label="RE.VER su Facebook (si apre in una nuova scheda)">Facebook <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/company/rever-ngo/" target="_blank" rel="noopener" aria-label="RE.VER su LinkedIn (si apre in una nuova scheda)">LinkedIn <span aria-hidden="true">↗</span></a></li>
+        </ul>
       </div>
     </div>
     <div class="legal">
