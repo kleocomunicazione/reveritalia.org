@@ -12,6 +12,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="RE.VER · Sognare. Ricominciare. Rifiorire.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="it" href="https://reveritalia.org/">
+<link rel="alternate" hreflang="en" href="https://reveritalia.org/en/">
+<link rel="alternate" hreflang="fr" href="https://reveritalia.org/fr/">
+<link rel="alternate" hreflang="x-default" href="https://reveritalia.org/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="RE.VER ITALIA ETS">
@@ -626,6 +630,41 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
   .hs-slide > img { object-position: 55% center !important; }
 }
 @media (prefers-reduced-motion: reduce) { .hs-track { transition: none; } }
+
+/* --- Due gallerie separate nella hero, 9.12 --- */
+.hero-shows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(16px, 2vw, 28px); margin-top: clamp(6px, 1vw, 12px); }
+.hero-shows .hero-show { margin-top: 0; gap: 12px; min-width: 0; }
+.hs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hs-label { font-family: var(--display); font-weight: 700; font-size: clamp(1.2rem, 1.8vw, 1.6rem); color: var(--verde); text-decoration: none; letter-spacing: -.01em; word-spacing: .1em; }
+.hs-label:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hs-head .hs-ctrl { gap: 8px; }
+.hero-shows .hs-viewport { aspect-ratio: auto; height: clamp(320px, 34vw, 480px); }
+.hero-shows .hs-dots { margin: 0; }
+.hero-shows .hs-design { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; align-items: end; padding: clamp(20px, 2.6vw, 36px); gap: 14px; }
+.hero-shows .hs-art { align-self: center; height: 100%; }
+.hero-shows .hs-art { overflow: hidden; min-height: 0; }
+.hero-shows .hs-art .sym { width: clamp(110px, 13vw, 190px); height: auto; }
+.hero-shows .hs-big { font-size: clamp(1.6rem, 2.9vw, 2.9rem); }
+.hero-shows .hs-design .hs-m { font-size: clamp(.92rem, 1.1vw, 1.05rem); }
+.hero-shows .hs-date b { font-size: clamp(3.6rem, 7vw, 7rem); }
+.hero-shows .hs-cap .hs-t { border-radius: 12px 12px 0 0; padding-top: 8px; }
+@media (max-width: 860px) {
+  .hero-shows { grid-template-columns: 1fr; }
+  .hero-shows .hs-viewport { height: auto; aspect-ratio: 1 / 1; }
+  .hero-shows .hs-art .sym { width: 38%; }
+}
+
+/* --- Selettore lingua, 9.12 --- */
+header.site .brand { order: 0; }
+nav.main { order: 1; }
+.lang-switch { order: 2; display: flex; align-items: center; gap: 2px; margin-left: 6px; flex: none; }
+.menu-btn { order: 3; }
+.lang-switch a { font-size: .78rem; font-weight: 700; letter-spacing: .06em; padding: 6px 7px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; }
+.lang-switch a:hover { color: var(--verde); }
+.lang-switch a[aria-current="true"] { color: var(--verde); background: var(--tint); }
+.lang-switch a:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+@media (max-width: 1180px) { .lang-switch { margin-left: auto; margin-right: 6px; } }
+@media (min-width: 1181px) and (max-width: 1300px) { nav.main a { padding-inline: 8px; font-size: .88rem; } nav.main a.cta { padding-inline: 13px; } .lang-switch a { padding-inline: 5px; } }
 </style>
 <script>
 (function () { try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); } catch (e) {} })();
@@ -649,6 +688,7 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
       <a href="/collabora/" data-id="collabora">Collabora con noi</a>
       <a class="cta" href="/sostienici/" data-id="sostienici">Sostienici</a>
     </nav>
+    <div class="lang-switch" role="navigation" aria-label="Lingua"><a href="/" hreflang="it" lang="it" aria-current="true" title="Italiano">IT</a><a href="/en/" hreflang="en" lang="en" title="English">EN</a><a href="/fr/" hreflang="fr" lang="fr" title="Français">FR</a></div>
   </div>
 </header>
 
@@ -664,48 +704,68 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
         <p class="hero-tag">Da Assisi, dove le radici aprono orizzonti.</p>
         <div class="btns hero-btns"><a class="btn primary" href="/chi-siamo/">Scopri chi siamo</a><a class="btn ghost" href="/sostienici/">Sostieni MANARA</a><a class="btn ghost" href="/progetti/hearing-and-beyond/#sostieni-hb">Sostieni Hearing &amp; Beyond</a></div>
       </div>
-      <div class="hero-show" aria-roledescription="carosello" aria-label="Progetti ed eventi di RE.VER">
-        <div class="hs-viewport">
-          <div class="hs-track">
-          <a class="hs-slide" href="/news-ed-eventi/#galleria-mostro">
-            <img width="2000" height="857" src="/img/hero-mostro-wide.jpg" alt="Nicola Pesaresi con il pupazzo e l’interprete di Lingua dei Segni Stefania Guarino durante lo spettacolo Il mostro mangia diritti ad Assisi" style="object-position: center 40%">
-            <span class="hs-cap"><span class="hs-kind">Evento</span><span class="hs-t">Il mostro mangia diritti</span><span class="hs-m">Festa delle Storie, Assisi · 20 settembre 2026</span></span>
-          </a>
-          <a class="hs-slide hs-design" href="/progetti/manara/" style="background: var(--verde); color: var(--calce)">
-            <span class="hs-text"><span class="hs-kind">Progetto in partnership</span><span class="hs-big">MANARA</span><span class="hs-m">Un Natale per l’infanzia a Gaza · Progetto di Super Novae, Frontlines for Peace, Al Manal Association</span><span class="hs-go">Scopri di più →</span></span>
-            <span class="hs-art" aria-hidden="true"><svg class="sym" viewBox="488 550 2356 2477" aria-hidden="true" focusable="false"><path d="M1808 550L1792 556L1770 578L1757 602L1734 656L1703 747L1593 1094L1563 1174L1541 1223L1503 1292L1469 1341L1442 1371L1420 1389L1403 1400L1371 1415L1356 1420L1324 1427L1274 1432L1200 1431L1139 1424L1070 1411L942 1381L698 1320L652 1310L598 1301L533 1292L509 1292L499 1296L492 1303L488 1316L489 1326L492 1336L503 1354L552 1403L581 1429L899 1674L945 1712L993 1756L1041 1807L1084 1862L1110 1907L1119 1929L1126 1954L1130 1981L1130 2000L1125 2037L1115 2085L1095 2148L1071 2205L1032 2282L966 2399L871 2560L824 2645L809 2681L797 2721L796 2734L798 2745L802 2753L808 2759L813 2762L825 2765L842 2764L878 2753L911 2738L986 2692L1139 2593L1229 2537L1307 2493L1392 2452L1444 2432L1495 2420L1521 2417L1559 2417L1590 2421L1632 2433L1680 2457L1711 2479L1787 2543L1862 2611L1925 2674L2197 2965L2227 2991L2264 3019L2279 3026L2295 3027L2308 3021L2316 3013L2321 3002L2322 2969L2318 2942L2290 2832L2209 2587L2158 2425L2138 2351L2122 2273L2113 2196L2112 2137L2117 2100L2127 2066L2142 2035L2165 2003L2197 1972L2246 1934L2275 1914L2305 1896L2378 1860L2675 1726L2808 1663L2827 1651L2837 1641L2843 1629L2844 1615L2840 1601L2836 1595L2825 1586L2810 1580L2781 1575L2704 1566L2634 1560L2344 1547L2278 1540L2215 1529L2149 1512L2102 1495L2076 1482L2054 1468L2035 1453L2016 1434L1993 1403L1975 1366L1954 1299L1932 1216L1919 1153L1910 1094L1874 767L1852 631L1843 587L1834 565L1825 555L1816 551Z" fill="currentColor" fill-rule="evenodd"></path></svg></span>
-          </a>
-          <a class="hs-slide" href="/news-ed-eventi/#galleria-mariam">
-            <img width="1600" height="640" src="/img/hs-mariam.jpg" alt="Narrazione di Il sogno di Mariam con bambine e bambini ad Assisi" style="object-position: center">
-            <span class="hs-cap"><span class="hs-kind">Evento</span><span class="hs-t">Il sogno di Mariam</span><span class="hs-m">Festa delle Storie, Assisi · 13 settembre 2025</span></span>
-          </a>
-          <a class="hs-slide hs-design" href="/progetti/hearing-and-beyond/" style="background: var(--germ); color: var(--verde)">
-            <span class="hs-text"><span class="hs-kind">Progetto in partnership</span><span class="hs-big">Hearing &amp; Beyond</span><span class="hs-m">Inclusione e istruzione per bambine e bambini sordi in Vietnam</span><span class="hs-go">Scopri di più →</span></span>
-            <span class="hs-art" aria-hidden="true"><span class="hs-date"><b>H&amp;B</b><span>VIETNAM</span></span></span>
-          </a>
-          <a class="hs-slide" href="/news-ed-eventi/#galleria-aquiloni">
-            <img width="1600" height="640" src="/img/hs-aquiloni.jpg" alt="Letture in piazza durante Un milione di aquiloni ad Assisi" style="object-position: center">
-            <span class="hs-cap"><span class="hs-kind">Evento</span><span class="hs-t">Un milione di aquiloni · Assisi</span><span class="hs-m">Festa delle Storie, Assisi · 14 settembre 2025</span></span>
-          </a>
-          <a class="hs-slide hs-design" href="/news-ed-eventi/#evento-palestina-36" style="background: var(--rosa); color: var(--verde)">
-            <span class="hs-text"><span class="hs-kind">Evento</span><span class="hs-big">Palestina 36</span><span class="hs-m">Proiezione con Sedici Noni · Assisi · 12 dicembre 2026</span><span class="hs-go">Scopri di più →</span></span>
-            <span class="hs-art" aria-hidden="true"><span class="hs-date"><b>12</b><span>DIC 2026</span></span></span>
-          </a>
-          <a class="hs-slide hs-design" href="/news-ed-eventi/#evento-aquiloni-perugia" style="background: var(--coppo); color: var(--verde)">
-            <span class="hs-text"><span class="hs-kind">Evento</span><span class="hs-big">Un milione di aquiloni · Perugia</span><span class="hs-m">Artisti per la Pace, Perugia · 11 ottobre 2025</span><span class="hs-go">Scopri di più →</span></span>
-            <span class="hs-art" aria-hidden="true"><span class="hs-date"><b>11</b><span>OTT 2025</span></span></span>
-          </a>
-          <a class="hs-slide hs-design" href="/news-ed-eventi/#evento-pranzo-amicizia" style="background: var(--verde); color: var(--calce)">
-            <span class="hs-text"><span class="hs-kind">Evento</span><span class="hs-big">Pranzo in Amicizia</span><span class="hs-m">Con la Società Culturale Arnaldo Fortini · Assisi · 24 dicembre 2026</span><span class="hs-go">Scopri di più →</span></span>
-            <span class="hs-art" aria-hidden="true"><span class="hs-date"><b>24</b><span>DIC 2026</span></span></span>
-          </a>
+      <div class="hero-shows">
+        <div class="hero-show hs-proj" data-offset="0" aria-roledescription="carosello" aria-label="Progetti in partnership">
+          <div class="hs-head">
+            <a class="hs-label" href="/progetti/">Progetti in partnership <span aria-hidden="true">→</span></a>
+            <div class="hs-ctrl">
+              <button type="button" class="hs-btn hs-pause" aria-label="Metti in pausa lo scorrimento">❚❚</button>
+              <button type="button" class="hs-btn hs-prev" aria-label="Precedente">←</button>
+              <button type="button" class="hs-btn hs-next" aria-label="Successivo">→</button>
+            </div>
           </div>
+          <div class="hs-viewport">
+            <div class="hs-track">
+            <a class="hs-slide hs-design" href="/progetti/manara/" style="background: var(--verde); color: var(--calce)">
+              <span class="hs-art" aria-hidden="true"><svg class="sym" viewBox="488 550 2356 2477" aria-hidden="true" focusable="false"><path d="M1808 550L1792 556L1770 578L1757 602L1734 656L1703 747L1593 1094L1563 1174L1541 1223L1503 1292L1469 1341L1442 1371L1420 1389L1403 1400L1371 1415L1356 1420L1324 1427L1274 1432L1200 1431L1139 1424L1070 1411L942 1381L698 1320L652 1310L598 1301L533 1292L509 1292L499 1296L492 1303L488 1316L489 1326L492 1336L503 1354L552 1403L581 1429L899 1674L945 1712L993 1756L1041 1807L1084 1862L1110 1907L1119 1929L1126 1954L1130 1981L1130 2000L1125 2037L1115 2085L1095 2148L1071 2205L1032 2282L966 2399L871 2560L824 2645L809 2681L797 2721L796 2734L798 2745L802 2753L808 2759L813 2762L825 2765L842 2764L878 2753L911 2738L986 2692L1139 2593L1229 2537L1307 2493L1392 2452L1444 2432L1495 2420L1521 2417L1559 2417L1590 2421L1632 2433L1680 2457L1711 2479L1787 2543L1862 2611L1925 2674L2197 2965L2227 2991L2264 3019L2279 3026L2295 3027L2308 3021L2316 3013L2321 3002L2322 2969L2318 2942L2290 2832L2209 2587L2158 2425L2138 2351L2122 2273L2113 2196L2112 2137L2117 2100L2127 2066L2142 2035L2165 2003L2197 1972L2246 1934L2275 1914L2305 1896L2378 1860L2675 1726L2808 1663L2827 1651L2837 1641L2843 1629L2844 1615L2840 1601L2836 1595L2825 1586L2810 1580L2781 1575L2704 1566L2634 1560L2344 1547L2278 1540L2215 1529L2149 1512L2102 1495L2076 1482L2054 1468L2035 1453L2016 1434L1993 1403L1975 1366L1954 1299L1932 1216L1919 1153L1910 1094L1874 767L1852 631L1843 587L1834 565L1825 555L1816 551Z" fill="currentColor" fill-rule="evenodd"></path></svg></span>
+              <span class="hs-text"><span class="hs-big">MANARA</span><span class="hs-m">Un Natale per l’infanzia a Gaza · Progetto di Super Novae, Frontlines for Peace, Al Manal Association</span><span class="hs-go">Scopri di più →</span></span>
+            </a>
+            <a class="hs-slide hs-design" href="/progetti/hearing-and-beyond/" style="background: var(--germ); color: var(--verde)">
+              <span class="hs-art" aria-hidden="true"><span class="hs-date"><b>H&amp;B</b><span>VIETNAM</span></span></span>
+              <span class="hs-text"><span class="hs-big">Hearing &amp; Beyond</span><span class="hs-m">Inclusione e istruzione per bambine e bambini sordi in Vietnam</span><span class="hs-go">Scopri di più →</span></span>
+            </a>
+            </div>
+          </div>
+          <div class="hs-dots"><button type="button" class="hs-dot" aria-label="Vai a MANARA"></button><button type="button" class="hs-dot" aria-label="Vai a Hearing &amp; Beyond"></button></div>
         </div>
-        <div class="hs-ctrl">
-          <div class="hs-dots"><button type="button" class="hs-dot" aria-label="Vai a Il mostro mangia diritti"></button><button type="button" class="hs-dot" aria-label="Vai a MANARA"></button><button type="button" class="hs-dot" aria-label="Vai a Il sogno di Mariam"></button><button type="button" class="hs-dot" aria-label="Vai a Hearing & Beyond"></button><button type="button" class="hs-dot" aria-label="Vai a Un milione di aquiloni · Assisi"></button><button type="button" class="hs-dot" aria-label="Vai a Palestina 36"></button><button type="button" class="hs-dot" aria-label="Vai a Un milione di aquiloni · Perugia"></button><button type="button" class="hs-dot" aria-label="Vai a Pranzo in Amicizia"></button></div>
-          <button type="button" class="hs-btn hs-pause" aria-label="Metti in pausa lo scorrimento">❚❚</button>
-          <button type="button" class="hs-btn hs-prev" aria-label="Precedente">←</button>
-          <button type="button" class="hs-btn hs-next" aria-label="Successivo">→</button>
+        <div class="hero-show hs-ev" data-offset="2700" aria-roledescription="carosello" aria-label="Eventi">
+          <div class="hs-head">
+            <a class="hs-label" href="/news-ed-eventi/">Eventi <span aria-hidden="true">→</span></a>
+            <div class="hs-ctrl">
+              <button type="button" class="hs-btn hs-pause" aria-label="Metti in pausa lo scorrimento">❚❚</button>
+              <button type="button" class="hs-btn hs-prev" aria-label="Precedente">←</button>
+              <button type="button" class="hs-btn hs-next" aria-label="Successivo">→</button>
+            </div>
+          </div>
+          <div class="hs-viewport">
+            <div class="hs-track">
+            <a class="hs-slide" href="/news-ed-eventi/#galleria-mostro">
+              <img width="2000" height="857" src="/img/hero-mostro-wide.jpg" alt="Nicola Pesaresi con il pupazzo e l’interprete di Lingua dei Segni Stefania Guarino durante lo spettacolo Il mostro mangia diritti ad Assisi" style="object-position: center 40%">
+              <span class="hs-cap"><span class="hs-t">Il mostro mangia diritti</span><span class="hs-m">Festa delle Storie, Assisi · 20 settembre 2026</span></span>
+            </a>
+            <a class="hs-slide hs-design" href="/news-ed-eventi/#evento-palestina-36" style="background: var(--rosa); color: var(--verde)">
+              <span class="hs-art" aria-hidden="true"><span class="hs-date"><b>12</b><span>DIC 2026</span></span></span>
+              <span class="hs-text"><span class="hs-big">Palestina 36</span><span class="hs-m">Proiezione con Sedici Noni · Assisi · 12 dicembre 2026</span><span class="hs-go">Scopri di più →</span></span>
+            </a>
+            <a class="hs-slide" href="/news-ed-eventi/#galleria-mariam">
+              <img width="1600" height="640" src="/img/hs-mariam.jpg" alt="Narrazione di Il sogno di Mariam con bambine e bambini ad Assisi" style="object-position: center">
+              <span class="hs-cap"><span class="hs-t">Il sogno di Mariam</span><span class="hs-m">Festa delle Storie, Assisi · 13 settembre 2025</span></span>
+            </a>
+            <a class="hs-slide hs-design" href="/news-ed-eventi/#evento-pranzo-amicizia" style="background: var(--verde); color: var(--calce)">
+              <span class="hs-art" aria-hidden="true"><span class="hs-date"><b>24</b><span>DIC 2026</span></span></span>
+              <span class="hs-text"><span class="hs-big">Pranzo in Amicizia</span><span class="hs-m">Con la Società Culturale Arnaldo Fortini · Assisi · 24 dicembre 2026</span><span class="hs-go">Scopri di più →</span></span>
+            </a>
+            <a class="hs-slide" href="/news-ed-eventi/#galleria-aquiloni">
+              <img width="1600" height="640" src="/img/hs-aquiloni.jpg" alt="Letture in piazza durante Un milione di aquiloni ad Assisi" style="object-position: center">
+              <span class="hs-cap"><span class="hs-t">Un milione di aquiloni · Assisi</span><span class="hs-m">Festa delle Storie, Assisi · 14 settembre 2025</span></span>
+            </a>
+            <a class="hs-slide hs-design" href="/news-ed-eventi/#evento-aquiloni-perugia" style="background: var(--coppo); color: var(--verde)">
+              <span class="hs-art" aria-hidden="true"><span class="hs-date"><b>11</b><span>OTT 2025</span></span></span>
+              <span class="hs-text"><span class="hs-big">Un milione di aquiloni · Perugia</span><span class="hs-m">Artisti per la Pace, Perugia · 11 ottobre 2025</span><span class="hs-go">Scopri di più →</span></span>
+            </a>
+            </div>
+          </div>
+          <div class="hs-dots"><button type="button" class="hs-dot" aria-label="Vai a Il mostro mangia diritti"></button><button type="button" class="hs-dot" aria-label="Vai a Palestina 36"></button><button type="button" class="hs-dot" aria-label="Vai a Il sogno di Mariam"></button><button type="button" class="hs-dot" aria-label="Vai a Pranzo in Amicizia"></button><button type="button" class="hs-dot" aria-label="Vai a Un milione di aquiloni · Assisi"></button><button type="button" class="hs-dot" aria-label="Vai a Un milione di aquiloni · Perugia"></button></div>
         </div>
       </div>
     </div>
@@ -949,15 +1009,16 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
   document.querySelectorAll(".hero-show").forEach(function (h) {
     var track = h.querySelector(".hs-track"), slides = Array.prototype.slice.call(h.querySelectorAll(".hs-slide"));
     var dots = Array.prototype.slice.call(h.querySelectorAll(".hs-dot")), pb = h.querySelector(".hs-pause");
-    var i = 0, timer = null, userPaused = reduce, hover = false, DELAY = 5500;
+    var i = 0, timer = null, userPaused = reduce, hover = false, DELAY = 5500, first = true, OFFSET = parseInt(h.getAttribute("data-offset") || "0", 10);
     function show(n) {
       i = (n + slides.length) % slides.length;
       track.style.transform = "translateX(" + (-100 * i) + "%)";
       slides.forEach(function (sl, k) { if (k === i) { sl.removeAttribute("inert"); sl.removeAttribute("aria-hidden"); } else { sl.setAttribute("inert", ""); sl.setAttribute("aria-hidden", "true"); } });
       dots.forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); });
     }
-    function stop() { clearInterval(timer); timer = null; }
-    function start() { stop(); if (!userPaused && !hover && !document.hidden) timer = setInterval(function () { show(i + 1); }, DELAY); }
+    function stop() { clearTimeout(timer); timer = null; }
+    function tick() { show(i + 1); timer = setTimeout(tick, DELAY); }
+    function start() { stop(); if (!userPaused && !hover && !document.hidden) { timer = setTimeout(tick, DELAY + (first ? OFFSET : 0)); first = false; } }
     function setPaused(p) { userPaused = p; pb.textContent = p ? "▶" : "❚❚"; pb.setAttribute("aria-label", p ? "Riprendi lo scorrimento" : "Metti in pausa lo scorrimento"); start(); }
     h.querySelector(".hs-prev").addEventListener("click", function () { show(i - 1); start(); });
     h.querySelector(".hs-next").addEventListener("click", function () { show(i + 1); start(); });
@@ -992,17 +1053,6 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
     var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
     window.addEventListener("resize", update); update();
   });
-
-  /* Manifesto IT / EN */
-  (function () {
-    var btns = document.querySelectorAll("[data-mf-btn]"); if (!btns.length) return;
-    function setLang(l) {
-      document.querySelectorAll("[data-mf]").forEach(function (d) { d.hidden = d.getAttribute("data-mf") !== l; });
-      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mf-btn") === l ? "true" : "false"); });
-    }
-    btns.forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-mf-btn")); }); });
-    if (location.hash === "#manifesto-en") setLang("en");
-  })();
 
   /* Copia indirizzo email */
   document.querySelectorAll("[data-copy]").forEach(function (b) {

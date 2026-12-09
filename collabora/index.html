@@ -12,6 +12,10 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="RE.VER · Sognare. Ricominciare. Rifiorire.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="it" href="https://reveritalia.org/collabora/">
+<link rel="alternate" hreflang="en" href="https://reveritalia.org/en/get-involved/">
+<link rel="alternate" hreflang="fr" href="https://reveritalia.org/fr/collaborer/">
+<link rel="alternate" hreflang="x-default" href="https://reveritalia.org/collabora/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="RE.VER ITALIA ETS">
@@ -625,6 +629,41 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
   .hs-slide > img { object-position: 55% center !important; }
 }
 @media (prefers-reduced-motion: reduce) { .hs-track { transition: none; } }
+
+/* --- Due gallerie separate nella hero, 9.12 --- */
+.hero-shows { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: clamp(16px, 2vw, 28px); margin-top: clamp(6px, 1vw, 12px); }
+.hero-shows .hero-show { margin-top: 0; gap: 12px; min-width: 0; }
+.hs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.hs-label { font-family: var(--display); font-weight: 700; font-size: clamp(1.2rem, 1.8vw, 1.6rem); color: var(--verde); text-decoration: none; letter-spacing: -.01em; word-spacing: .1em; }
+.hs-label:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hs-head .hs-ctrl { gap: 8px; }
+.hero-shows .hs-viewport { aspect-ratio: auto; height: clamp(320px, 34vw, 480px); }
+.hero-shows .hs-dots { margin: 0; }
+.hero-shows .hs-design { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; align-items: end; padding: clamp(20px, 2.6vw, 36px); gap: 14px; }
+.hero-shows .hs-art { align-self: center; height: 100%; }
+.hero-shows .hs-art { overflow: hidden; min-height: 0; }
+.hero-shows .hs-art .sym { width: clamp(110px, 13vw, 190px); height: auto; }
+.hero-shows .hs-big { font-size: clamp(1.6rem, 2.9vw, 2.9rem); }
+.hero-shows .hs-design .hs-m { font-size: clamp(.92rem, 1.1vw, 1.05rem); }
+.hero-shows .hs-date b { font-size: clamp(3.6rem, 7vw, 7rem); }
+.hero-shows .hs-cap .hs-t { border-radius: 12px 12px 0 0; padding-top: 8px; }
+@media (max-width: 860px) {
+  .hero-shows { grid-template-columns: 1fr; }
+  .hero-shows .hs-viewport { height: auto; aspect-ratio: 1 / 1; }
+  .hero-shows .hs-art .sym { width: 38%; }
+}
+
+/* --- Selettore lingua, 9.12 --- */
+header.site .brand { order: 0; }
+nav.main { order: 1; }
+.lang-switch { order: 2; display: flex; align-items: center; gap: 2px; margin-left: 6px; flex: none; }
+.menu-btn { order: 3; }
+.lang-switch a { font-size: .78rem; font-weight: 700; letter-spacing: .06em; padding: 6px 7px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; }
+.lang-switch a:hover { color: var(--verde); }
+.lang-switch a[aria-current="true"] { color: var(--verde); background: var(--tint); }
+.lang-switch a:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+@media (max-width: 1180px) { .lang-switch { margin-left: auto; margin-right: 6px; } }
+@media (min-width: 1181px) and (max-width: 1300px) { nav.main a { padding-inline: 8px; font-size: .88rem; } nav.main a.cta { padding-inline: 13px; } .lang-switch a { padding-inline: 5px; } }
 </style>
 <script>
 (function () { try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); } catch (e) {} })();
@@ -648,6 +687,7 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
       <a href="/collabora/" data-id="collabora">Collabora con noi</a>
       <a class="cta" href="/sostienici/" data-id="sostienici">Sostienici</a>
     </nav>
+    <div class="lang-switch" role="navigation" aria-label="Lingua"><a href="/collabora/" hreflang="it" lang="it" aria-current="true" title="Italiano">IT</a><a href="/en/get-involved/" hreflang="en" lang="en" title="English">EN</a><a href="/fr/collaborer/" hreflang="fr" lang="fr" title="Français">FR</a></div>
   </div>
 </header>
 
@@ -871,15 +911,16 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
   document.querySelectorAll(".hero-show").forEach(function (h) {
     var track = h.querySelector(".hs-track"), slides = Array.prototype.slice.call(h.querySelectorAll(".hs-slide"));
     var dots = Array.prototype.slice.call(h.querySelectorAll(".hs-dot")), pb = h.querySelector(".hs-pause");
-    var i = 0, timer = null, userPaused = reduce, hover = false, DELAY = 5500;
+    var i = 0, timer = null, userPaused = reduce, hover = false, DELAY = 5500, first = true, OFFSET = parseInt(h.getAttribute("data-offset") || "0", 10);
     function show(n) {
       i = (n + slides.length) % slides.length;
       track.style.transform = "translateX(" + (-100 * i) + "%)";
       slides.forEach(function (sl, k) { if (k === i) { sl.removeAttribute("inert"); sl.removeAttribute("aria-hidden"); } else { sl.setAttribute("inert", ""); sl.setAttribute("aria-hidden", "true"); } });
       dots.forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); });
     }
-    function stop() { clearInterval(timer); timer = null; }
-    function start() { stop(); if (!userPaused && !hover && !document.hidden) timer = setInterval(function () { show(i + 1); }, DELAY); }
+    function stop() { clearTimeout(timer); timer = null; }
+    function tick() { show(i + 1); timer = setTimeout(tick, DELAY); }
+    function start() { stop(); if (!userPaused && !hover && !document.hidden) { timer = setTimeout(tick, DELAY + (first ? OFFSET : 0)); first = false; } }
     function setPaused(p) { userPaused = p; pb.textContent = p ? "▶" : "❚❚"; pb.setAttribute("aria-label", p ? "Riprendi lo scorrimento" : "Metti in pausa lo scorrimento"); start(); }
     h.querySelector(".hs-prev").addEventListener("click", function () { show(i - 1); start(); });
     h.querySelector(".hs-next").addEventListener("click", function () { show(i + 1); start(); });
@@ -914,17 +955,6 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
     var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
     window.addEventListener("resize", update); update();
   });
-
-  /* Manifesto IT / EN */
-  (function () {
-    var btns = document.querySelectorAll("[data-mf-btn]"); if (!btns.length) return;
-    function setLang(l) {
-      document.querySelectorAll("[data-mf]").forEach(function (d) { d.hidden = d.getAttribute("data-mf") !== l; });
-      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mf-btn") === l ? "true" : "false"); });
-    }
-    btns.forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-mf-btn")); }); });
-    if (location.hash === "#manifesto-en") setLang("en");
-  })();
 
   /* Copia indirizzo email */
   document.querySelectorAll("[data-copy]").forEach(function (b) {
