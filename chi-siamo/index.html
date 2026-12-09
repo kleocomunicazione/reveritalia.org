@@ -501,6 +501,41 @@ footer.site .inst a { color: inherit; text-decoration: underline; text-underline
 .social a { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; border: 1.5px solid currentColor; font-weight: 700; font-size: .92rem; text-decoration: none; color: inherit; }
 .social a:hover { background: var(--calce); color: var(--verde); border-color: var(--calce); }
 footer.site .social { flex-direction: column; align-items: flex-start; }
+
+/* --- Feedback RE.VER 9.12 --- */
+.hero-sym { display: grid; place-items: center; border-radius: 28px; overflow: hidden; }
+.hero-sym .sym { width: 62%; height: auto; }
+.owner { font-size: .9rem; font-weight: 700; color: var(--verde); margin: 0; }
+.ext-link { font-weight: 700; color: var(--verde); text-decoration: underline; text-underline-offset: 3px; }
+.carousel { margin-top: clamp(32px, 5vw, 56px); display: grid; gap: 18px; }
+.car-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; justify-content: space-between; }
+.car-head h2 { margin: 0; }
+.car-ctrl { display: flex; align-items: center; gap: 10px; }
+.car-btn { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--verde); background: var(--calce); color: var(--verde); font: 700 1.2rem var(--body); cursor: pointer; }
+.car-btn:hover:not(:disabled) { background: var(--verde); color: var(--calce); }
+.car-btn:disabled { opacity: .35; cursor: default; }
+.car-count { font-weight: 700; color: var(--verde); min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.car-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 18px; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-track:focus-visible { outline: 3px solid var(--verde); outline-offset: 4px; }
+.car-slide { flex: 0 0 auto; margin: 0; scroll-snap-align: start; height: clamp(300px, 42vw, 540px); }
+.car-slide img { height: 100%; width: auto; max-width: none; display: block; border-radius: 18px; object-fit: cover; }
+@media (max-width: 700px) {
+  .car-slide { height: auto; width: 86vw; aspect-ratio: 4 / 5; }
+  .car-slide img { width: 100%; height: 100%; }
+}
+.support-hb { margin-top: clamp(32px, 5vw, 56px); display: grid; gap: 22px; padding: clamp(20px, 3.5vw, 40px); border-radius: 24px; background: var(--rosa); }
+.support-hb h2 { margin: 0; }
+.support-hb .way { background: var(--calce); }
+/* Testi uniformi: stessa misura e interlinea per i paragrafi, allineati a sinistra */
+.prose, .stack > p, .ambito .stack p, .partner .stack p, .way p, .person .bio, .ecard p.desc, .support-hb p { text-align: left; }
+@media (min-width: 1024px) {
+  body { font-size: 18px; }
+  .prose, .stack > p:not(.eyebrow):not(.lead):not(.price):not(.kind):not(.owner), .ambito .stack p:not(.eyebrow), .partner .stack p:not(.kind), .way p, .person .bio, .card p, .support-hb p { font-size: 1.125rem; line-height: 1.6; }
+  .lead { font-size: 1.35rem; }
+  .ecard p.desc { font-size: 1rem; }
+  .prose, .split .stack { max-width: 68ch; }
+}
 </style>
 <script>
 (function () { try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); } catch (e) {} })();
@@ -519,7 +554,8 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
     <nav class="main" id="nav" aria-label="Navigazione principale">
       <a href="/chi-siamo/" data-id="chi-siamo">Chi siamo</a>
       <a href="/cosa-facciamo/" data-id="cosa-facciamo">Cosa facciamo</a>
-      <a href="/progetti-ed-eventi/" data-id="progetti-eventi" data-also="manara hearing-and-beyond">Progetti ed eventi</a>
+      <a href="/progetti/" data-id="progetti" data-also="manara hearing-and-beyond">Progetti</a>
+      <a href="/news-ed-eventi/" data-id="news-eventi">News ed eventi</a>
       <a href="/collabora/" data-id="collabora">Collabora con noi</a>
       <a class="cta" href="/sostienici/" data-id="sostienici">Sostienici</a>
     </nav>
@@ -541,7 +577,7 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
       <div class="prose" style="max-width: 72ch">
         <h2>Come nasce RE.VER</h2>
         <p>RE.VER ITALIA ETS nasce ad Assisi nel 2024 dall’incontro di Miriam, Ludovica e Pierre, tre persone con percorsi professionali ed esperienze complementari maturati in diversi contesti internazionali.</p>
-        <p>Miriam ha lavorato nella cooperazione internazionale e nell’azione umanitaria in Tunisia, Libia, Palestina ed Etiopia, occupandosi di migrazioni, inclusione sociale, formazione professionale e sviluppo di opportunità economiche. Ludovica ha maturato esperienza nell’azione umanitaria, nel monitoraggio e nella valutazione dei progetti, lavorando in Palestina, Ucraina, Kenya ed El Salvador. Pierre, fondatore dell’ONG francese Super Novae, ha oltre dodici anni di esperienza nell’imprenditorialità, nell’accelerazione di startup e nello sviluppo di ecosistemi imprenditoriali, in particolare in Medio Oriente e Nord Africa, ma anche nel Regno Unito, a Hong Kong e negli Stati Uniti.</p>
+        <p>Miriam ha lavorato nella cooperazione internazionale e nell’azione umanitaria in Tunisia, Libia, Palestina ed Etiopia, occupandosi di migrazioni, inclusione sociale, formazione professionale e sviluppo di opportunità economiche. Ludovica ha maturato esperienza nell’azione umanitaria, nel monitoraggio e nella valutazione dei progetti, lavorando in Medio Oriente e Ucraina. Pierre, fondatore dell’ONG francese Super Novae, ha oltre dodici anni di esperienza nell’imprenditorialità, nell’accelerazione di startup e nello sviluppo di ecosistemi imprenditoriali, in particolare in Medio Oriente e Nord Africa, ma anche nel Regno Unito, a Hong Kong e negli Stati Uniti.</p>
         <p>Dalle loro esperienze professionali e umane è nata una riflessione condivisa sulla necessità di ripensare alcuni dei modelli di intervento che caratterizzano l’impegno sociale e la cooperazione internazionale. Da qui la scelta di dare vita a RE.VER, con l’ambizione di contribuire al rinnovamento del Terzo settore, in Italia e all’estero.</p>
       </div>
     </div>
@@ -640,18 +676,11 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
             <p>Un team specializzato e multidisciplinare segue istituzioni, realtà politiche, imprese e organizzazioni del Terzo settore. Si occupa di brand identity, social media, siti web, ufficio stampa, eventi e video, sempre con cura per il significato delle parole.</p>
             <p>Nel Terzo settore Kleo crede in una comunicazione come leva di forza e non come richiesta d’aiuto. Le persone sono protagoniste, si raccontano i risultati e non gli appelli, e le organizzazioni parlano alla pari con istituzioni e partner.</p>
             <p>Con RE.VER condivide le radici e la visione: ne ha costruito l’identità e oggi ne accompagna la crescita, online e sul territorio.</p>
+            <p><a class="ext-link" href="https://www.kleocomunicazione.it" target="_blank" rel="noopener">Scopri Kleo su kleocomunicazione.it ↗</a></p>
           </div>
         </article>
-        <article class="partner">
-          <div class="plogo">Super Novae</div>
-          <div class="stack">
-            <p class="kind">ONG · Francia</p>
-            <h3>Super Novae</h3>
-            <p>ONG francese con cui RE.VER sta sviluppando una collaborazione per sostenere la continuità educativa delle bambine e dei bambini a Gaza attraverso il progetto <a href="/progetti/manara/">MANARA</a>.</p>
-          </div>
-        </article>
-      </div>
-      <div class="btns mt"><a class="btn primary" href="/progetti-ed-eventi/">Scopri i progetti e le collaborazioni</a></div>
+            </div>
+      <div class="btns mt"><a class="btn primary" href="/progetti/">Scopri i progetti</a></div>
     </div>
   </section>
 </div>
@@ -672,7 +701,7 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
       </div>
       <div>
         <h4>Il sito</h4>
-        <ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/cosa-facciamo/">Cosa facciamo</a></li><li><a href="/progetti-ed-eventi/">Progetti ed eventi</a></li><li><a href="/collabora/">Collabora con noi</a></li><li><a href="/sostienici/">Sostienici</a></li></ul>
+        <ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/cosa-facciamo/">Cosa facciamo</a></li><li><a href="/progetti/">Progetti</a></li><li><a href="/news-ed-eventi/">News ed eventi</a></li><li><a href="/collabora/">Collabora con noi</a></li><li><a href="/sostienici/">Sostienici</a></li></ul>
       </div>
       <div>
         <h4>Seguici</h4>
@@ -685,7 +714,7 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
     </div>
     <div class="legal">
       <span>© 2026 RE.VER ITALIA ETS</span>
-      <a href="/privacy/">Privacy policy</a><a href="/privacy/">Cookie policy</a>
+      <a href="/privacy/">Privacy policy</a><a href="/privacy/#cookie">Cookie policy</a>
     </div>
     <div class="foot-logo" aria-hidden="true"><svg class="logo" viewBox="221 1296 2891 624" role="img" aria-label="RE.VER"><path d="M1414 1789L1413 1790L1403 1791L1387 1798L1381 1802L1368 1815L1363 1822L1356 1839L1355 1852L1354 1853L1355 1867L1358 1878L1367 1894L1380 1907L1391 1914L1405 1919L1431 1920L1445 1916L1459 1908L1475 1891L1482 1878L1485 1867L1485 1861L1486 1860L1485 1843L1482 1832L1476 1820L1471 1813L1461 1803L1454 1798L1438 1791L1428 1789ZM2646 1343L2627 1361L2616 1376L2605 1400L2598 1426L2596 1446L2595 1447L2595 1460L2594 1461L2595 1490L2603 1516L2612 1534L2625 1553L2641 1569L2650 1576L2664 1585L2678 1592L2677 1593L2659 1593L2658 1594L2647 1594L2646 1595L2634 1596L2608 1604L2600 1608L2587 1618L2581 1626L2576 1639L2576 1644L2575 1645L2575 1908L2684 1908L2684 1702L2685 1701L3001 1701L3002 1702L3002 1907L3003 1908L3111 1908L3112 1907L3112 1296L2807 1296L2806 1297L2781 1298L2780 1299L2772 1299L2771 1300L2744 1303L2710 1311L2685 1320L2662 1332ZM2706 1460L2711 1450L2719 1439L2729 1429L2737 1423L2755 1414L2783 1407L2802 1406L2803 1405L3001 1405L3002 1406L3002 1590L3001 1591L2798 1591L2797 1590L2786 1590L2770 1587L2748 1579L2737 1573L2726 1565L2713 1552L2705 1540L2702 1533L2698 1516L2698 1496L2699 1495L2700 1480ZM2036 1296L2036 1908L2521 1908L2521 1799L2146 1799L2145 1798L2145 1640L2146 1639L2486 1639L2486 1530L2146 1530L2145 1529L2145 1406L2146 1405L2521 1405L2521 1296ZM1368 1296L1370 1304L1374 1312L1375 1317L1388 1349L1398 1378L1402 1386L1412 1415L1416 1423L1426 1452L1430 1460L1431 1465L1455 1526L1465 1555L1469 1563L1479 1592L1483 1600L1493 1629L1497 1637L1507 1666L1511 1674L1512 1679L1536 1740L1546 1769L1550 1777L1560 1806L1564 1814L1566 1822L1568 1825L1598 1907L1599 1908L1792 1908L1811 1860L1824 1823L1828 1815L1841 1778L1845 1770L1861 1725L1865 1717L1878 1680L1882 1672L1895 1635L1899 1627L1912 1590L1916 1582L1929 1545L1933 1537L1946 1500L1950 1492L1963 1455L1967 1447L1980 1410L1984 1402L2017 1312L2021 1304L2023 1296L1915 1296L1887 1372L1877 1396L1876 1401L1866 1425L1865 1430L1863 1433L1862 1438L1849 1470L1848 1475L1844 1483L1834 1512L1830 1520L1820 1549L1816 1557L1806 1586L1791 1623L1781 1652L1777 1660L1767 1689L1763 1697L1753 1726L1749 1734L1739 1763L1735 1771L1725 1800L1721 1808L1671 1808L1669 1805L1477 1296ZM816 1296L816 1908L1302 1908L1302 1799L927 1799L926 1798L926 1640L927 1639L1266 1639L1266 1530L927 1530L926 1529L926 1406L927 1405L1302 1405L1302 1296ZM221 1296L221 1908L329 1908L330 1907L330 1702L331 1701L647 1701L648 1702L648 1908L757 1908L757 1643L754 1632L747 1620L737 1611L724 1604L707 1598L693 1595L674 1594L673 1593L656 1593L655 1592L670 1584L685 1574L698 1563L708 1552L722 1531L731 1512L736 1496L737 1486L738 1485L738 1455L737 1454L737 1444L736 1443L736 1436L733 1420L723 1389L715 1374L707 1363L690 1346L681 1339L667 1330L645 1319L615 1309L569 1300L541 1298L540 1297L527 1297L526 1296ZM330 1406L331 1405L529 1405L530 1406L541 1406L542 1407L555 1408L580 1415L592 1421L602 1428L615 1441L626 1459L631 1474L633 1484L633 1491L634 1492L634 1519L630 1534L621 1550L604 1567L582 1580L569 1585L553 1589L535 1590L534 1591L331 1591L330 1590Z" fill="currentColor"></path></svg></div>
   </div>
@@ -695,10 +724,10 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
 (function () {
   var root = document.documentElement;
   var reduce = !root.classList.contains("anim");
-  var views = ["home", "chi-siamo", "cosa-facciamo", "progetti-eventi", "manara", "hearing-and-beyond", "collabora", "sostienici", "privacy"];
-  var alias = { modulo: "collabora", progetti: "progetti-eventi", eventi: "progetti-eventi", evento: "progetti-eventi", partnership: "chi-siamo", contatti: "collabora", trasparenza: "sostienici" };
-  var anchor = { progetti: "sec-progetti", eventi: "sec-eventi", modulo: "modulo" };
-  var titles = { home: "RE.VER ITALIA ETS · Innovazione sociale ad Assisi", "chi-siamo": "Chi siamo · RE.VER", "cosa-facciamo": "Cosa facciamo · RE.VER", "progetti-eventi": "Progetti ed eventi · RE.VER", manara: "MANARA, educazione a Gaza · RE.VER", "hearing-and-beyond": "Hearing & Beyond, Vietnam · RE.VER", collabora: "Collabora con noi · RE.VER", sostienici: "Sostieni MANARA · RE.VER", privacy: "Privacy e cookie · RE.VER" };
+  var views = ["home", "chi-siamo", "cosa-facciamo", "progetti", "news-eventi", "manara", "hearing-and-beyond", "collabora", "sostienici", "privacy"];
+  var alias = { modulo: "collabora", cookie: "privacy", "sostieni-hb": "hearing-and-beyond", "galleria-hb": "hearing-and-beyond", "progetti-eventi": "progetti", eventi: "news-eventi", evento: "news-eventi", partnership: "chi-siamo", contatti: "collabora", trasparenza: "sostienici" };
+  var anchor = { eventi: "sec-eventi", modulo: "modulo", cookie: "cookie", "sostieni-hb": "sostieni-hb", "galleria-hb": "galleria-hb" };
+  var titles = { home: "RE.VER ITALIA ETS · Innovazione sociale ad Assisi", "chi-siamo": "Chi siamo · RE.VER", "cosa-facciamo": "Cosa facciamo · RE.VER", progetti: "Progetti · RE.VER", "news-eventi": "News ed eventi · RE.VER", manara: "MANARA, educazione a Gaza · RE.VER", "hearing-and-beyond": "Hearing & Beyond, Vietnam · RE.VER", collabora: "Collabora con noi · RE.VER", sostienici: "Sostienici · RE.VER", privacy: "Privacy e cookie · RE.VER" };
   var nav = document.getElementById("nav");
   var menuBtn = document.getElementById("menu-btn");
   var hdr = document.getElementById("hdr");
@@ -745,7 +774,7 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var nextList = document.getElementById("ev-next-list"), pastList = document.getElementById("ev-past-list");
   if (nextList && pastList) {
-  var eItems = Array.prototype.slice.call(document.querySelectorAll("#v-progetti-eventi .ecard"));
+  var eItems = Array.prototype.slice.call(document.querySelectorAll("#v-news-eventi .ecard"));
   eItems.sort(function (x, y) { return x.dataset.date < y.dataset.date ? 1 : -1; });
   var nNext = 0;
   eItems.forEach(function (el) {
@@ -811,6 +840,24 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); cf.reset(); say("ok", "Grazie! Il messaggio è arrivato: ti rispondiamo il prima possibile."); })
       .catch(function () { say("err", "Invio non riuscito. Riprova o scrivici direttamente a info@reveritalia.org."); })
       .then(function () { btn.disabled = false; btn.textContent = "Invia il messaggio"; });
+  });
+
+  /* Carosello foto */
+  document.querySelectorAll(".carousel").forEach(function (c) {
+    var track = c.querySelector(".car-track"), slides = Array.prototype.slice.call(c.querySelectorAll(".car-slide"));
+    var count = c.querySelector(".car-count"), prev = c.querySelector(".car-prev"), next = c.querySelector(".car-next");
+    function current() {
+      var x = track.scrollLeft, best = 0, d = Infinity;
+      slides.forEach(function (sl, i) { var dd = Math.abs(sl.offsetLeft - track.offsetLeft - x); if (dd < d) { d = dd; best = i; } });
+      return best;
+    }
+    function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduce ? "auto" : "smooth" }); }
+    function update() { var i = current(); count.textContent = (i + 1) + " / " + slides.length; prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
+    prev.addEventListener("click", function () { go(current() - 1); });
+    next.addEventListener("click", function () { go(current() + 1); });
+    track.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); } });
+    var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+    window.addEventListener("resize", update); update();
   });
 
   /* Copia indirizzo email */
