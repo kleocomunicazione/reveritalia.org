@@ -536,6 +536,29 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
   .ecard p.desc { font-size: 1rem; }
   .prose, .split .stack { max-width: 68ch; }
 }
+
+/* --- Hero orizzontale ed eventi, 9.12 --- */
+.hero-h .wrap { display: grid; gap: clamp(18px, 2.4vw, 28px); }
+.hero-line { font-size: clamp(2.3rem, 6.6vw, 7rem); line-height: .98; margin: 0; }
+@media (min-width: 1100px) { .hero-line { white-space: nowrap; font-size: clamp(3rem, 5.4vw, 4.8rem); } }
+.hero-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 28px) clamp(24px, 4vw, 64px); align-items: center; padding-top: clamp(14px, 2vw, 22px); border-top: 2px solid var(--verde); }
+.hero-row .hero-desc { margin: 0; max-width: 46ch; }
+.hero-tag { margin: 0; font-weight: 700; color: var(--verde); font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.hero-btns { grid-column: 1 / -1; justify-content: flex-start; }
+.hero-row .hero-desc { max-width: 52ch; }
+@media (min-width: 701px) { .hero-tag { justify-self: end; text-align: right; } }
+.hero-band { margin: clamp(6px, 1vw, 12px) 0 0; position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 21 / 8; background: var(--rosa); }
+.hero-band img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+.hero-band figcaption { position: absolute; left: 16px; bottom: 16px; }
+.hero-band figcaption a { display: inline-block; background: var(--calce); color: var(--verde); border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: .92rem; text-decoration: none; }
+@media (max-width: 700px) { .hero-row { grid-template-columns: 1fr; } .hero-band { aspect-ratio: 4 / 3; } .hero-band img { object-position: 55% 40%; } .hero-band figcaption { right: 16px; } }
+.ecard .poster.poster-img { display: block; padding: 0; }
+.ecard .poster.poster-img img { object-position: center top; }
+#sec-gallerie .carousel + .carousel { margin-top: clamp(40px, 5vw, 64px); }
+.car-title { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.car-video { background: #000; border-radius: 18px; overflow: hidden; }
+.car-video video { height: 100%; width: auto; aspect-ratio: 53 / 30; display: block; background: #000; }
+@media (max-width: 700px) { .car-video video { width: 100%; height: 100%; object-fit: contain; } }
 </style>
 <script>
 (function () { try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); } catch (e) {} })();
@@ -631,8 +654,8 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
   var root = document.documentElement;
   var reduce = !root.classList.contains("anim");
   var views = ["home", "chi-siamo", "cosa-facciamo", "progetti", "news-eventi", "manara", "hearing-and-beyond", "collabora", "sostienici", "privacy"];
-  var alias = { modulo: "collabora", cookie: "privacy", "sostieni-hb": "hearing-and-beyond", "galleria-hb": "hearing-and-beyond", "progetti-eventi": "progetti", eventi: "news-eventi", evento: "news-eventi", partnership: "chi-siamo", contatti: "collabora", trasparenza: "sostienici" };
-  var anchor = { eventi: "sec-eventi", modulo: "modulo", cookie: "cookie", "sostieni-hb": "sostieni-hb", "galleria-hb": "galleria-hb" };
+  var alias = { modulo: "collabora", cookie: "privacy", "sostieni-hb": "hearing-and-beyond", "galleria-hb": "hearing-and-beyond", "galleria-mostro": "news-eventi", "galleria-aquiloni": "news-eventi", "galleria-mariam": "news-eventi", "progetti-eventi": "progetti", eventi: "news-eventi", evento: "news-eventi", partnership: "chi-siamo", contatti: "collabora", trasparenza: "sostienici" };
+  var anchor = { eventi: "sec-eventi", modulo: "modulo", cookie: "cookie", "sostieni-hb": "sostieni-hb", "galleria-hb": "galleria-hb", "galleria-mostro": "galleria-mostro", "galleria-aquiloni": "galleria-aquiloni", "galleria-mariam": "galleria-mariam" };
   var titles = { home: "RE.VER ITALIA ETS · Innovazione sociale ad Assisi", "chi-siamo": "Chi siamo · RE.VER", "cosa-facciamo": "Cosa facciamo · RE.VER", progetti: "Progetti · RE.VER", "news-eventi": "News ed eventi · RE.VER", manara: "MANARA, educazione a Gaza · RE.VER", "hearing-and-beyond": "Hearing & Beyond, Vietnam · RE.VER", collabora: "Collabora con noi · RE.VER", sostienici: "Sostienici · RE.VER", privacy: "Privacy e cookie · RE.VER" };
   var nav = document.getElementById("nav");
   var menuBtn = document.getElementById("menu-btn");
@@ -757,7 +780,8 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
       slides.forEach(function (sl, i) { var dd = Math.abs(sl.offsetLeft - track.offsetLeft - x); if (dd < d) { d = dd; best = i; } });
       return best;
     }
-    function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduce ? "auto" : "smooth" }); }
+    function pauseAll() { c.querySelectorAll("video").forEach(function (v) { v.pause(); }); }
+    function go(i) { pauseAll(); i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduce ? "auto" : "smooth" }); }
     function update() { var i = current(); count.textContent = (i + 1) + " / " + slides.length; prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
     prev.addEventListener("click", function () { go(current() - 1); });
     next.addEventListener("click", function () { go(current() + 1); });

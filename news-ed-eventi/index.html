@@ -536,6 +536,29 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
   .ecard p.desc { font-size: 1rem; }
   .prose, .split .stack { max-width: 68ch; }
 }
+
+/* --- Hero orizzontale ed eventi, 9.12 --- */
+.hero-h .wrap { display: grid; gap: clamp(18px, 2.4vw, 28px); }
+.hero-line { font-size: clamp(2.3rem, 6.6vw, 7rem); line-height: .98; margin: 0; }
+@media (min-width: 1100px) { .hero-line { white-space: nowrap; font-size: clamp(3rem, 5.4vw, 4.8rem); } }
+.hero-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 28px) clamp(24px, 4vw, 64px); align-items: center; padding-top: clamp(14px, 2vw, 22px); border-top: 2px solid var(--verde); }
+.hero-row .hero-desc { margin: 0; max-width: 46ch; }
+.hero-tag { margin: 0; font-weight: 700; color: var(--verde); font-size: clamp(1.05rem, 1.4vw, 1.25rem); }
+.hero-btns { grid-column: 1 / -1; justify-content: flex-start; }
+.hero-row .hero-desc { max-width: 52ch; }
+@media (min-width: 701px) { .hero-tag { justify-self: end; text-align: right; } }
+.hero-band { margin: clamp(6px, 1vw, 12px) 0 0; position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 21 / 8; background: var(--rosa); }
+.hero-band img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
+.hero-band figcaption { position: absolute; left: 16px; bottom: 16px; }
+.hero-band figcaption a { display: inline-block; background: var(--calce); color: var(--verde); border-radius: 14px; padding: 10px 14px; font-weight: 700; font-size: .92rem; text-decoration: none; }
+@media (max-width: 700px) { .hero-row { grid-template-columns: 1fr; } .hero-band { aspect-ratio: 4 / 3; } .hero-band img { object-position: 55% 40%; } .hero-band figcaption { right: 16px; } }
+.ecard .poster.poster-img { display: block; padding: 0; }
+.ecard .poster.poster-img img { object-position: center top; }
+#sec-gallerie .carousel + .carousel { margin-top: clamp(40px, 5vw, 64px); }
+.car-title { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.car-video { background: #000; border-radius: 18px; overflow: hidden; }
+.car-video video { height: 100%; width: auto; aspect-ratio: 53 / 30; display: block; background: #000; }
+@media (max-width: 700px) { .car-video video { width: 100%; height: 100%; object-fit: contain; } }
 </style>
 <script>
 (function () { try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); } catch (e) {} })();
@@ -595,11 +618,12 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
             <p class="desc" data-past-text="Dal 2012 il tradizionale Pranzo in Amicizia, promosso dalla Società Culturale Arnaldo Fortini, riunisce la comunità attorno a grandi tavolate. Nell’edizione 2026 RE.VER si è occupata dell’acquisto e della distribuzione di regali per tutti i partecipanti, con particolare attenzione alle bambine e ai bambini.">Dal 2012 il tradizionale Pranzo in Amicizia, promosso dalla Società Culturale Arnaldo Fortini, riunisce la comunità attorno a grandi tavolate. In questa edizione RE.VER si occuperà dell’acquisto e della distribuzione di regali per tutti i partecipanti, con particolare attenzione alle bambine e ai bambini.</p>
           </article>
           <article class="ecard" data-date="2026-09-20">
-            <div class="poster p-date" style="background: var(--coppo); color: var(--verde)"><b>20</b><span>SET 2026</span></div>
+            <a class="poster poster-img" href="/news-ed-eventi/#galleria-mostro"><img width="1080" height="1350" src="/img/locandina-mostro.jpg" alt="Locandina di Il mostro mangia diritti, 20 settembre, Piazza del Comune, Assisi" loading="lazy" style="object-fit: contain; background: #fff"></a>
             <div><p class="news-meta"><span class="chip">Teatro e diritti umani</span></p></div>
             <h3>Il mostro mangia diritti</h3>
             <p class="when">Festa delle Storie, Assisi · 20 settembre 2026</p>
-            <p class="desc">Uno spettacolo di teatro di figura di Nicola Pesaresi, dedicato ai diritti umani e rivolto a bambine, bambini e famiglie. Reso accessibile anche alle persone sorde grazie a un’interprete di Lingua dei Segni Italiana (LIS).</p>
+            <p class="desc">Uno spettacolo di teatro di figura di Nicola Pesaresi, dedicato ai diritti umani e rivolto a bambine, bambini e famiglie. Reso accessibile anche alle persone sorde grazie all’interprete di Lingua dei Segni Italiana (LIS) Stefania Guarino.</p>
+            <a class="card-link" href="/news-ed-eventi/#galleria-mostro">Guarda foto e video →</a>
           </article>
           <article class="ecard" data-date="2025-10-11">
             <div class="poster p-date" style="background: var(--verde); color: var(--calce)"><b>11</b><span>OTT 2025</span></div>
@@ -609,24 +633,89 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
             <p class="desc">Presentazione del libro, letture e attività partecipative dedicate alle conseguenze dei conflitti, alla pace e ai diritti dell’infanzia, con particolare attenzione alla situazione della popolazione palestinese. Il libro, <em>A Million Kites: Testimonies and Poems from the Children of Gaza</em> (in italiano <em>Un milione di aquiloni</em>), raccoglie poesie e testimonianze di bambine e bambini di Gaza scritte tra ottobre 2023 e marzo 2024. È curato, tradotto e redatto da Leila Boukarim, con le illustrazioni di Asaf Luzon.</p>
           </article>
           <article class="ecard" data-date="2025-09-14">
-            <div class="poster p-date" style="background: var(--coppo); color: var(--verde)"><b>14</b><span>SET 2025</span></div>
+            <a class="poster poster-img" href="/news-ed-eventi/#galleria-aquiloni"><img width="700" height="1000" src="/img/locandina-aquiloni.jpg" alt="Locandina di Un milione di aquiloni, 14 settembre, Festa delle Storie, Assisi" loading="lazy"></a>
             <div><p class="news-meta"><span class="chip">Letteratura e pace</span></p></div>
             <h3>Un milione di aquiloni · Assisi</h3>
             <p class="when">Festa delle Storie, Assisi · 14 settembre 2025</p>
             <p class="desc">Presentazione del libro, letture e attività partecipative dedicate alle conseguenze dei conflitti, alla pace e ai diritti dell’infanzia, con particolare attenzione alla situazione della popolazione palestinese. Il libro, <em>A Million Kites: Testimonies and Poems from the Children of Gaza</em> (in italiano <em>Un milione di aquiloni</em>), raccoglie poesie e testimonianze di bambine e bambini di Gaza scritte tra ottobre 2023 e marzo 2024. È curato, tradotto e redatto da Leila Boukarim, con le illustrazioni di Asaf Luzon.</p>
+            <a class="card-link" href="/news-ed-eventi/#galleria-aquiloni">Guarda le foto →</a>
           </article>
           <article class="ecard" data-date="2025-09-13">
-            <div class="poster p-date" style="background: var(--germ); color: var(--verde)"><b>13</b><span>SET 2025</span></div>
+            <a class="poster poster-img" href="/news-ed-eventi/#galleria-mariam"><img width="700" height="1000" src="/img/locandina-mariam.jpg" alt="Locandina di Il sogno di Mariam, 13 settembre, Festa delle Storie, Assisi" loading="lazy"></a>
             <div><p class="news-meta"><span class="chip">Letteratura e dialogo interculturale</span></p></div>
             <h3>Il sogno di Mariam</h3>
             <p class="when">Festa delle Storie, Assisi · 13 settembre 2025</p>
             <p class="desc">In collaborazione con Birba chi Legge, un incontro di narrazione e degustazione con l’autrice Leila Boukarim, dedicato alla storia di Mariam Al-Shaar e del progetto Food Truck of Hope. Un’occasione per affrontare, attraverso la letteratura e il cibo, i temi della migrazione, dell’imprenditorialità femminile e dell’incontro tra culture. Il libro, <em>Mariam’s Dream: The Story of Mariam Al-Shaar and Her Food Truck of Hope</em>, è un albo illustrato biografico di 44 pagine scritto da Leila Boukarim e illustrato da Sona Avedikian, pubblicato nell’aprile 2025 da Chronicle Books.</p>
+            <a class="card-link" href="/news-ed-eventi/#galleria-mariam">Guarda le foto →</a>
           </article>
         </div>
       </div>
       <p class="mt" style="font-size: .9rem"></p>
     </div>
   </section>
+  <section id="sec-gallerie">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Foto e video</p><h2>Le nostre attività per immagini</h2></div>
+      <section class="carousel" id="galleria-mostro" aria-roledescription="carosello" aria-label="Il mostro mangia diritti">
+        <div class="car-head">
+          <div class="stack"><p class="eyebrow">Festa delle Storie · Assisi · 20 settembre 2026</p><h3 class="car-title">Il mostro mangia diritti</h3></div>
+          <div class="car-ctrl"><button class="car-btn car-prev" type="button" aria-label="Elemento precedente">←</button><span class="car-count" aria-live="polite">1 / 13</span><button class="car-btn car-next" type="button" aria-label="Elemento successivo">→</button></div>
+        </div>
+        <div class="car-track" tabindex="0">
+          <figure class="car-slide car-video"><video controls preload="none" playsinline poster="/img/video-mostro-poster.jpg" aria-label="Video dello spettacolo Il mostro mangia diritti"><source src="/docs/il-mostro-mangia-diritti.mp4" type="video/mp4"></video></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mostro-spettacolo.jpg" alt="Nicola Pesaresi con il pupazzo e l’interprete LIS Stefania Guarino durante lo spettacolo in piazza" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mostro-pupazzo.jpg" alt="Nicola Pesaresi presenta il pupazzo al pubblico" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mostro-piazza.jpg" alt="Lo spettacolo sotto il portico, con l’interprete di Lingua dei Segni accanto all’attore" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mostro-apertura.jpg" alt="L’apertura dello spettacolo, con l’attore e le organizzatrici della Festa delle Storie" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mostro-pubblico.jpg" alt="Bambine, bambini e famiglie seduti in piazza seguono lo spettacolo" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mostro-risate.jpg" alt="Il pubblico ride durante lo spettacolo" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mostro-bambini.jpg" alt="Bambine e bambini seduti a terra in prima fila" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mostro-famiglie.jpg" alt="Famiglie e bambini tra il pubblico della Festa delle Storie" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mostro-applausi.jpg" alt="Una spettatrice sorride e applaude" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mostro-applausi-2.jpg" alt="Spettatrici applaudono al termine dello spettacolo" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mostro-folla.jpg" alt="La piazza piena di pubblico per lo spettacolo" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mostro-ritratto.jpg" alt="Nicola Pesaresi con il suo pupazzo, ritratto davanti a un portone di Assisi" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="carousel" id="galleria-aquiloni" aria-roledescription="carosello" aria-label="Un milione di aquiloni">
+        <div class="car-head">
+          <div class="stack"><p class="eyebrow">Festa delle Storie · Assisi · 14 settembre 2025</p><h3 class="car-title">Un milione di aquiloni</h3></div>
+          <div class="car-ctrl"><button class="car-btn car-prev" type="button" aria-label="Elemento precedente">←</button><span class="car-count" aria-live="polite">1 / 12</span><button class="car-btn car-next" type="button" aria-label="Elemento successivo">→</button></div>
+        </div>
+        <div class="car-track" tabindex="0">
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/aquiloni-piazza.jpg" alt="Il pubblico riunito in piazza per la presentazione di Un milione di aquiloni" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/aquiloni-letture.jpg" alt="Ragazze e ragazzi leggono le poesie e le testimonianze dei bambini di Gaza" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/aquiloni-lettori.jpg" alt="Giovani lettrici e lettori in piedi davanti al pubblico" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/aquiloni-ascolto.jpg" alt="Il pubblico, seduto a terra e sulle sedie, ascolta le letture" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/aquiloni-voci.jpg" alt="Le voci delle letture, tra i palazzi di pietra di Assisi" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/aquiloni-locandina.jpg" alt="La locandina dell’evento all’ingresso della piazza" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/aquiloni-gruppo.jpg" alt="Ragazze e ragazzi durante le letture, con il pubblico intorno" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/aquiloni-laboratorio.jpg" alt="Bambine, bambini e adulti al laboratorio sui tappeti in piazza" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/aquiloni-disegni.jpg" alt="Il laboratorio creativo dopo la presentazione del libro" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/aquiloni-poesia.jpg" alt="Una poesia scritta a mano, appesa a un muro della piazza" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/aquiloni-insieme.jpg" alt="Adulti e bambini lavorano insieme durante il laboratorio" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/aquiloni-folla.jpg" alt="La piazza piena di persone alla fine dell’evento" loading="lazy"></figure>
+        </div>
+      </section>
+      <section class="carousel" id="galleria-mariam" aria-roledescription="carosello" aria-label="Il sogno di Mariam">
+        <div class="car-head">
+          <div class="stack"><p class="eyebrow">Festa delle Storie · Assisi · 13 settembre 2025</p><h3 class="car-title">Il sogno di Mariam</h3></div>
+          <div class="car-ctrl"><button class="car-btn car-prev" type="button" aria-label="Elemento precedente">←</button><span class="car-count" aria-live="polite">1 / 8</span><button class="car-btn car-next" type="button" aria-label="Elemento successivo">→</button></div>
+        </div>
+        <div class="car-track" tabindex="0">
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mariam-racconto.jpg" alt="Le bambine e i bambini ascoltano la storia di Mariam seduti sui tappeti" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mariam-cerchio.jpg" alt="Il cerchio di bambine, bambini e famiglie durante la narrazione" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mariam-narrazione.jpg" alt="Due narratrici raccontano la storia di Mariam Al-Shaar" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mariam-domande.jpg" alt="Le narratrici parlano con le bambine e i bambini" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mariam-sala.jpg" alt="La sala della Festa delle Storie durante l’incontro" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mariam-gioco.jpg" alt="Le bambine e i bambini partecipano all’attività" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mariam-mappa.jpg" alt="Bambine e bambini disegnano insieme su un grande foglio" loading="lazy"></figure>
+          <figure class="car-slide"><img width="1600" height="1067" src="/img/mariam-insieme.jpg" alt="Il laboratorio di disegno collettivo al termine della narrazione" loading="lazy"></figure>
+        </div>
+      </section>
+    </div>
+  </section>
+
 </div>
 
 </main>
@@ -669,8 +758,8 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
   var root = document.documentElement;
   var reduce = !root.classList.contains("anim");
   var views = ["home", "chi-siamo", "cosa-facciamo", "progetti", "news-eventi", "manara", "hearing-and-beyond", "collabora", "sostienici", "privacy"];
-  var alias = { modulo: "collabora", cookie: "privacy", "sostieni-hb": "hearing-and-beyond", "galleria-hb": "hearing-and-beyond", "progetti-eventi": "progetti", eventi: "news-eventi", evento: "news-eventi", partnership: "chi-siamo", contatti: "collabora", trasparenza: "sostienici" };
-  var anchor = { eventi: "sec-eventi", modulo: "modulo", cookie: "cookie", "sostieni-hb": "sostieni-hb", "galleria-hb": "galleria-hb" };
+  var alias = { modulo: "collabora", cookie: "privacy", "sostieni-hb": "hearing-and-beyond", "galleria-hb": "hearing-and-beyond", "galleria-mostro": "news-eventi", "galleria-aquiloni": "news-eventi", "galleria-mariam": "news-eventi", "progetti-eventi": "progetti", eventi: "news-eventi", evento: "news-eventi", partnership: "chi-siamo", contatti: "collabora", trasparenza: "sostienici" };
+  var anchor = { eventi: "sec-eventi", modulo: "modulo", cookie: "cookie", "sostieni-hb": "sostieni-hb", "galleria-hb": "galleria-hb", "galleria-mostro": "galleria-mostro", "galleria-aquiloni": "galleria-aquiloni", "galleria-mariam": "galleria-mariam" };
   var titles = { home: "RE.VER ITALIA ETS · Innovazione sociale ad Assisi", "chi-siamo": "Chi siamo · RE.VER", "cosa-facciamo": "Cosa facciamo · RE.VER", progetti: "Progetti · RE.VER", "news-eventi": "News ed eventi · RE.VER", manara: "MANARA, educazione a Gaza · RE.VER", "hearing-and-beyond": "Hearing & Beyond, Vietnam · RE.VER", collabora: "Collabora con noi · RE.VER", sostienici: "Sostienici · RE.VER", privacy: "Privacy e cookie · RE.VER" };
   var nav = document.getElementById("nav");
   var menuBtn = document.getElementById("menu-btn");
@@ -795,7 +884,8 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
       slides.forEach(function (sl, i) { var dd = Math.abs(sl.offsetLeft - track.offsetLeft - x); if (dd < d) { d = dd; best = i; } });
       return best;
     }
-    function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduce ? "auto" : "smooth" }); }
+    function pauseAll() { c.querySelectorAll("video").forEach(function (v) { v.pause(); }); }
+    function go(i) { pauseAll(); i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduce ? "auto" : "smooth" }); }
     function update() { var i = current(); count.textContent = (i + 1) + " / " + slides.length; prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4; }
     prev.addEventListener("click", function () { go(current() - 1); });
     next.addEventListener("click", function () { go(current() + 1); });
