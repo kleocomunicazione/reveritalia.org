@@ -560,28 +560,6 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
 .car-video video { height: 100%; width: auto; aspect-ratio: 53 / 30; display: block; background: #000; }
 @media (max-width: 700px) { .car-video video { width: 100%; height: 100%; object-fit: contain; } }
 
-/* --- Galleria progetti ed eventi in home, 9.12 --- */
-.pe-gallery { padding-block: clamp(8px, 2vw, 24px) clamp(40px, 6vw, 72px); }
-.pe-gallery .carousel { margin-top: 0; }
-.pe-gallery h2 { margin: 0; }
-.car-slide.pcard { height: auto; width: clamp(240px, 24vw, 320px); display: grid; gap: 12px; align-content: start; text-decoration: none; color: inherit; border-radius: 20px; }
-.pcard .pc-media { display: block; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--rosa); }
-.pcard .pc-media img { width: 100%; height: 100%; max-width: 100%; object-fit: cover; border-radius: 0; transition: transform .4s ease; }
-.pcard:hover .pc-media img { transform: scale(1.04); }
-.pcard .pc-sym { display: grid; place-items: center; }
-.pcard .pc-sym .sym { width: 58%; height: auto; }
-.pcard .pc-date { display: grid; place-content: center; text-align: center; font-family: var(--display); }
-.pcard .pc-date b { font-size: clamp(4rem, 7vw, 6rem); line-height: 1; }
-.pcard .pc-mono b { font-size: clamp(3.2rem, 5.4vw, 4.6rem); }
-.pcard .pc-date span { font-weight: 700; letter-spacing: .08em; }
-.pcard .pc-body { display: grid; gap: 6px; justify-items: start; padding-inline: 3px; }
-.pcard .pc-title { font-weight: 700; font-size: 1.2rem; line-height: 1.25; color: var(--verde); }
-.pcard .pc-meta { font-size: .95rem; line-height: 1.4; opacity: .85; }
-.pcard:focus-visible { outline: 3px solid var(--verde); outline-offset: 4px; }
-@media (max-width: 700px) { .car-slide.pcard { width: 72vw; aspect-ratio: auto; } .pcard .pc-media img { height: 100%; } }
-@media (prefers-reduced-motion: reduce) { .pcard .pc-media img { transition: none; } }
-.car-slide.pcard { border: 0; background: none; }
-.pe-gallery .car-track { border-radius: 0; padding-bottom: 6px; }
 .copyline { display: inline-flex; align-items: center; gap: .3em; }
 .copy-sym { width: .95em; height: .95em; flex: none; }
 
@@ -606,6 +584,47 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
 .mf-ways .way h4 { margin: 0; color: var(--verde); font-size: 1.15rem; }
 .mf-close { font-family: var(--display); color: var(--rosa); font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.2; max-width: 30ch; text-wrap: balance; }
 @media (max-width: 900px) { .mf-cols, .mf-cols-3 { grid-template-columns: 1fr; } }
+
+/* --- Galleria a scorrimento nella hero, 9.12 --- */
+.hero-show { margin-top: clamp(6px, 1vw, 12px); display: grid; gap: 14px; }
+.hs-viewport { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 21 / 8; background: var(--rosa); max-width: 100%; }
+.hs-track { display: flex; height: 100%; transition: transform .8s cubic-bezier(.65, 0, .35, 1); }
+.hs-slide { flex: 0 0 100%; position: relative; height: 100%; display: block; text-decoration: none; color: inherit; overflow: hidden; }
+.hs-slide > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hs-slide:focus-visible { outline: 4px solid var(--verde); outline-offset: -4px; }
+.hs-cap { position: absolute; left: 16px; bottom: 16px; right: 16px; display: grid; justify-items: start; gap: 2px; }
+.hs-cap > span { background: var(--calce); color: var(--verde); padding: 4px 14px; }
+.hs-cap .hs-kind { border-radius: 12px 12px 0 0; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding-top: 8px; }
+.hs-cap .hs-t { font-family: var(--display); font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.15; border-radius: 0 12px 0 0; }
+.hs-cap .hs-m { font-size: .9rem; border-radius: 0 0 12px 12px; padding-bottom: 9px; }
+.hs-design { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: clamp(16px, 3vw, 48px); padding: clamp(22px, 4vw, 56px); }
+.hs-text { display: grid; gap: clamp(6px, 1vw, 12px); justify-items: start; min-width: 0; }
+.hs-design .hs-kind { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.hs-big, .hs-cap .hs-t, .hs-date b { font-weight: 700; letter-spacing: -.01em; word-spacing: .1em; font-variant-ligatures: none; }
+.hs-big { font-family: var(--display); font-size: clamp(1.9rem, 4.6vw, 4.4rem); line-height: 1; text-wrap: balance; }
+.hs-design .hs-m { font-size: clamp(.95rem, 1.3vw, 1.15rem); max-width: 46ch; }
+.hs-go { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.hs-art { display: grid; place-items: center; height: 100%; min-height: 0; }
+.hs-art .sym { height: 78%; width: auto; max-width: 100%; color: var(--rosa); }
+.hs-date { display: grid; justify-items: center; font-family: var(--display); line-height: .9; }
+.hs-date b { font-size: clamp(4rem, 10vw, 9.5rem); }
+.hs-date span { font-family: var(--body); font-weight: 700; letter-spacing: .12em; font-size: clamp(.9rem, 1.4vw, 1.2rem); margin-top: 10px; }
+.hs-ctrl { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.hs-dots { display: flex; gap: 8px; margin-right: auto; flex-wrap: wrap; }
+.hs-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--verde); background: transparent; padding: 0; cursor: pointer; }
+.hs-dot[aria-current="true"] { background: var(--verde); width: 30px; border-radius: 999px; }
+.hs-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--verde); background: var(--calce); color: var(--verde); font: 700 1rem var(--body); cursor: pointer; }
+.hs-btn:hover { background: var(--verde); color: var(--calce); }
+.hs-btn:focus-visible, .hs-dot:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
+@media (max-width: 700px) {
+  .hs-viewport { aspect-ratio: 4 / 5; }
+  .hs-design { grid-template-columns: 1fr; grid-template-rows: 1fr auto; align-items: end; }
+  .hs-design .hs-art { order: -1; align-self: center; }
+  .hs-art .sym { height: auto; width: 46%; }
+  .hs-date b { font-size: 5.2rem; }
+  .hs-slide > img { object-position: 55% center !important; }
+}
+@media (prefers-reduced-motion: reduce) { .hs-track { transition: none; } }
 </style>
 <script>
 (function () { try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); } catch (e) {} })();
@@ -721,8 +740,8 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
   var root = document.documentElement;
   var reduce = !root.classList.contains("anim");
   var views = ["home", "chi-siamo", "cosa-facciamo", "progetti", "news-eventi", "manara", "hearing-and-beyond", "collabora", "sostienici", "privacy"];
-  var alias = { modulo: "collabora", cookie: "privacy", "sostieni-hb": "hearing-and-beyond", "galleria-hb": "hearing-and-beyond", "galleria-mostro": "news-eventi", "galleria-aquiloni": "news-eventi", "galleria-mariam": "news-eventi", "evento-aquiloni-perugia": "news-eventi", manifesto: "chi-siamo", "manifesto-en": "chi-siamo", "progetti-eventi": "progetti", eventi: "news-eventi", evento: "news-eventi", partnership: "chi-siamo", contatti: "collabora", trasparenza: "sostienici" };
-  var anchor = { eventi: "sec-eventi", modulo: "modulo", cookie: "cookie", "sostieni-hb": "sostieni-hb", "galleria-hb": "galleria-hb", "galleria-mostro": "galleria-mostro", "galleria-aquiloni": "galleria-aquiloni", "galleria-mariam": "galleria-mariam", "evento-aquiloni-perugia": "evento-aquiloni-perugia", manifesto: "manifesto", "manifesto-en": "manifesto" };
+  var alias = { modulo: "collabora", cookie: "privacy", "sostieni-hb": "hearing-and-beyond", "galleria-hb": "hearing-and-beyond", "galleria-mostro": "news-eventi", "galleria-aquiloni": "news-eventi", "galleria-mariam": "news-eventi", "evento-aquiloni-perugia": "news-eventi", "evento-palestina-36": "news-eventi", "evento-pranzo-amicizia": "news-eventi", manifesto: "chi-siamo", "manifesto-en": "chi-siamo", "progetti-eventi": "progetti", eventi: "news-eventi", evento: "news-eventi", partnership: "chi-siamo", contatti: "collabora", trasparenza: "sostienici" };
+  var anchor = { eventi: "sec-eventi", modulo: "modulo", cookie: "cookie", "sostieni-hb": "sostieni-hb", "galleria-hb": "galleria-hb", "galleria-mostro": "galleria-mostro", "galleria-aquiloni": "galleria-aquiloni", "galleria-mariam": "galleria-mariam", "evento-aquiloni-perugia": "evento-aquiloni-perugia", "evento-palestina-36": "evento-palestina-36", "evento-pranzo-amicizia": "evento-pranzo-amicizia", manifesto: "manifesto", "manifesto-en": "manifesto" };
   var titles = { home: "RE.VER ITALIA ETS · Innovazione sociale ad Assisi", "chi-siamo": "Chi siamo · RE.VER", "cosa-facciamo": "Cosa facciamo · RE.VER", progetti: "Progetti · RE.VER", "news-eventi": "News ed eventi · RE.VER", manara: "MANARA, educazione a Gaza · RE.VER", "hearing-and-beyond": "Hearing & Beyond, Vietnam · RE.VER", collabora: "Collabora con noi · RE.VER", sostienici: "Sostienici · RE.VER", privacy: "Privacy e cookie · RE.VER" };
   var nav = document.getElementById("nav");
   var menuBtn = document.getElementById("menu-btn");
@@ -836,6 +855,35 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); cf.reset(); say("ok", "Grazie! Il messaggio è arrivato: ti rispondiamo il prima possibile."); })
       .catch(function () { say("err", "Invio non riuscito. Riprova o scrivici direttamente a info@reveritalia.org."); })
       .then(function () { btn.disabled = false; btn.textContent = "Invia il messaggio"; });
+  });
+
+  /* Galleria a scorrimento nella hero */
+  document.querySelectorAll(".hero-show").forEach(function (h) {
+    var track = h.querySelector(".hs-track"), slides = Array.prototype.slice.call(h.querySelectorAll(".hs-slide"));
+    var dots = Array.prototype.slice.call(h.querySelectorAll(".hs-dot")), pb = h.querySelector(".hs-pause");
+    var i = 0, timer = null, userPaused = reduce, hover = false, DELAY = 5500;
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      track.style.transform = "translateX(" + (-100 * i) + "%)";
+      slides.forEach(function (sl, k) { if (k === i) { sl.removeAttribute("inert"); sl.removeAttribute("aria-hidden"); } else { sl.setAttribute("inert", ""); sl.setAttribute("aria-hidden", "true"); } });
+      dots.forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); });
+    }
+    function stop() { clearInterval(timer); timer = null; }
+    function start() { stop(); if (!userPaused && !hover && !document.hidden) timer = setInterval(function () { show(i + 1); }, DELAY); }
+    function setPaused(p) { userPaused = p; pb.textContent = p ? "▶" : "❚❚"; pb.setAttribute("aria-label", p ? "Riprendi lo scorrimento" : "Metti in pausa lo scorrimento"); start(); }
+    h.querySelector(".hs-prev").addEventListener("click", function () { show(i - 1); start(); });
+    h.querySelector(".hs-next").addEventListener("click", function () { show(i + 1); start(); });
+    dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k); start(); }); });
+    pb.addEventListener("click", function () { setPaused(!userPaused); });
+    h.addEventListener("mouseenter", function () { hover = true; stop(); });
+    h.addEventListener("mouseleave", function () { hover = false; start(); });
+    h.addEventListener("focusin", function () { hover = true; stop(); });
+    h.addEventListener("focusout", function () { hover = false; start(); });
+    document.addEventListener("visibilitychange", start);
+    var x0 = null;
+    h.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+    h.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1)); x0 = null; start(); });
+    show(0); setPaused(userPaused);
   });
 
   /* Carosello foto */
