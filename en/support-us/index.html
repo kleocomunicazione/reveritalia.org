@@ -666,6 +666,29 @@ nav.main { order: 1; }
 .lang-switch a:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
 @media (max-width: 1180px) { .lang-switch { margin-left: auto; margin-right: 6px; } }
 @media (min-width: 1181px) and (max-width: 1300px) { nav.main a { padding-inline: 8px; font-size: .88rem; } nav.main a.cta { padding-inline: 13px; } .lang-switch a { padding-inline: 5px; } }
+
+/* --- Gallerie spostate in Progetti e News, controlli in sovrimpressione, 9.12 --- */
+.show-sec { padding-block: 4px clamp(24px, 4vw, 48px); }
+.show-sec .hero-show { margin-top: 0; }
+.show-sec .hs-design { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.show-sec .hs-art { overflow: hidden; min-height: 0; }
+.show-sec .hs-art .sym { width: auto; height: clamp(120px, 17vw, 240px); max-height: 80%; }
+@media (max-width: 700px) { .show-sec .hs-design { grid-template-columns: 1fr; } .show-sec .hs-art .sym { height: auto; width: 44%; max-height: none; } }
+.hs-overlay { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 5px 6px 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hs-overlay .hs-dots { gap: 10px; margin: 0; flex-wrap: nowrap; }
+.hs-overlay .hs-dot { width: 8px; height: 8px; border-width: 1.5px; }
+.hs-overlay .hs-dot[aria-current="true"] { width: 20px; }
+.hs-overlay .hs-dot::after { inset: -8px; }
+.hs-overlay .hs-ctrl { gap: 2px; }
+.hs-overlay .hs-btn { width: 28px; height: 28px; border: 0; background: transparent; font-size: .8rem; color: var(--verde); }
+.hs-overlay .hs-btn:hover { background: var(--verde); color: var(--calce); }
+@media (max-width: 700px) { .hs-overlay { top: 10px; right: 10px; gap: 6px; padding-left: 10px; } .hs-overlay .hs-dots { gap: 8px; } }
+
+/* --- Logo Kleo e locandina Palestina 36, 9.12 --- */
+.plogo-img { padding: 18px 22px; }
+.plogo-img .kleo-logo { width: 100%; height: auto; display: block; }
+.hs-art .hs-poster { height: clamp(150px, 20vw, 280px); width: auto; max-width: 100%; object-fit: contain; border-radius: 10px; display: block; }
+@media (max-width: 700px) { .show-sec .hs-art .hs-poster { height: 150px; } }
 </style>
 <script>
 (function () { try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); } catch (e) {} })();

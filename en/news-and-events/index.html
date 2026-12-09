@@ -666,6 +666,29 @@ nav.main { order: 1; }
 .lang-switch a:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
 @media (max-width: 1180px) { .lang-switch { margin-left: auto; margin-right: 6px; } }
 @media (min-width: 1181px) and (max-width: 1300px) { nav.main a { padding-inline: 8px; font-size: .88rem; } nav.main a.cta { padding-inline: 13px; } .lang-switch a { padding-inline: 5px; } }
+
+/* --- Gallerie spostate in Progetti e News, controlli in sovrimpressione, 9.12 --- */
+.show-sec { padding-block: 4px clamp(24px, 4vw, 48px); }
+.show-sec .hero-show { margin-top: 0; }
+.show-sec .hs-design { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+.show-sec .hs-art { overflow: hidden; min-height: 0; }
+.show-sec .hs-art .sym { width: auto; height: clamp(120px, 17vw, 240px); max-height: 80%; }
+@media (max-width: 700px) { .show-sec .hs-design { grid-template-columns: 1fr; } .show-sec .hs-art .sym { height: auto; width: 44%; max-height: none; } }
+.hs-overlay { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 5px 6px 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.hs-overlay .hs-dots { gap: 10px; margin: 0; flex-wrap: nowrap; }
+.hs-overlay .hs-dot { width: 8px; height: 8px; border-width: 1.5px; }
+.hs-overlay .hs-dot[aria-current="true"] { width: 20px; }
+.hs-overlay .hs-dot::after { inset: -8px; }
+.hs-overlay .hs-ctrl { gap: 2px; }
+.hs-overlay .hs-btn { width: 28px; height: 28px; border: 0; background: transparent; font-size: .8rem; color: var(--verde); }
+.hs-overlay .hs-btn:hover { background: var(--verde); color: var(--calce); }
+@media (max-width: 700px) { .hs-overlay { top: 10px; right: 10px; gap: 6px; padding-left: 10px; } .hs-overlay .hs-dots { gap: 8px; } }
+
+/* --- Logo Kleo e locandina Palestina 36, 9.12 --- */
+.plogo-img { padding: 18px 22px; }
+.plogo-img .kleo-logo { width: 100%; height: auto; display: block; }
+.hs-art .hs-poster { height: clamp(150px, 20vw, 280px); width: auto; max-width: 100%; object-fit: contain; border-radius: 10px; display: block; }
+@media (max-width: 700px) { .show-sec .hs-art .hs-poster { height: 150px; } }
 </style>
 <script>
 (function () { try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); } catch (e) {} })();
@@ -702,6 +725,45 @@ nav.main { order: 1; }
     <p class="lead">Since 2025, RE.VER has contributed to initiatives by cultural organisations and associations in Assisi and Perugia.</p>
   </div></div>
 
+  <section class="show-sec"><div class="wrap">
+      <div class="hero-show hs-ev" aria-roledescription="carousel" aria-label="Events">
+          <div class="hs-viewport">
+            <div class="hs-overlay"><div class="hs-dots"><button type="button" class="hs-dot" aria-label="Go to Il mostro mangia diritti"></button><button type="button" class="hs-dot" aria-label="Go to Palestine 36"></button><button type="button" class="hs-dot" aria-label="Go to Mariam’s Dream"></button><button type="button" class="hs-dot" aria-label="Go to Pranzo in Amicizia"></button><button type="button" class="hs-dot" aria-label="Go to A Million Kites · Assisi"></button><button type="button" class="hs-dot" aria-label="Go to A Million Kites · Perugia"></button></div><div class="hs-ctrl">
+              <button type="button" class="hs-btn hs-pause" aria-label="Pause the slideshow">❚❚</button>
+              <button type="button" class="hs-btn hs-prev" aria-label="Previous">←</button>
+              <button type="button" class="hs-btn hs-next" aria-label="Next">→</button>
+            </div></div>
+            <div class="hs-track">
+            <a class="hs-slide" href="/en/news-and-events/#galleria-mostro">
+              <img width="2000" height="857" src="/img/hero-mostro-wide.jpg" alt="Nicola Pesaresi with the puppet and Italian Sign Language interpreter Stefania Guarino during the show Il mostro mangia diritti in Assisi" style="object-position: center 40%">
+              <span class="hs-cap"><span class="hs-t">Il mostro mangia diritti</span><span class="hs-m">Festa delle Storie, Assisi · 20 September 2026</span></span>
+            </a>
+            <a class="hs-slide hs-design" href="/en/news-and-events/#evento-palestina-36" style="background: var(--rosa); color: var(--verde)">
+              <span class="hs-art" aria-hidden="true"><img width="399" height="501" class="hs-poster" src="/img/locandina-palestina36.jpg" alt=""></span>
+              <span class="hs-text"><span class="hs-big">Palestine 36</span><span class="hs-m">Screening with Sedici Noni · Assisi · 12 December 2026</span><span class="hs-go">Find out more →</span></span>
+            </a>
+            <a class="hs-slide" href="/en/news-and-events/#galleria-mariam">
+              <img width="1600" height="1067" src="/img/mariam-narrazione.jpg" alt="Storytelling of Mariam’s Dream with children in Assisi" style="object-position: center 35%">
+              <span class="hs-cap"><span class="hs-t">Mariam’s Dream</span><span class="hs-m">Festa delle Storie, Assisi · 13 September 2025</span></span>
+            </a>
+            <a class="hs-slide hs-design" href="/en/news-and-events/#evento-pranzo-amicizia" style="background: var(--verde); color: var(--calce)">
+              <span class="hs-art" aria-hidden="true"><span class="hs-date"><b>24</b><span>DEC 2026</span></span></span>
+              <span class="hs-text"><span class="hs-big">Pranzo in Amicizia</span><span class="hs-m">With the Società Culturale Arnaldo Fortini · Assisi · 24 December 2026</span><span class="hs-go">Find out more →</span></span>
+            </a>
+            <a class="hs-slide" href="/en/news-and-events/#galleria-aquiloni">
+              <img width="1600" height="1067" src="/img/aquiloni-letture.jpg" alt="Readings in the square during A Million Kites in Assisi" style="object-position: center 45%">
+              <span class="hs-cap"><span class="hs-t">A Million Kites · Assisi</span><span class="hs-m">Festa delle Storie, Assisi · 14 September 2025</span></span>
+            </a>
+            <a class="hs-slide hs-design" href="/en/news-and-events/#evento-aquiloni-perugia" style="background: var(--coppo); color: var(--verde)">
+              <span class="hs-art" aria-hidden="true"><span class="hs-date"><b>11</b><span>OCT 2025</span></span></span>
+              <span class="hs-text"><span class="hs-big">A Million Kites · Perugia</span><span class="hs-m">Artisti per la Pace, Perugia · 11 October 2025</span><span class="hs-go">Find out more →</span></span>
+            </a>
+            </div>
+          </div>
+          
+        </div>
+  </div></section>
+
   <section class="band-mist" id="sec-eventi">
     <div class="wrap">
       <div class="ev-group" id="ev-next">
@@ -712,10 +774,10 @@ nav.main { order: 1; }
         <h2>Past activities</h2>
         <div class="ecards mt" id="ev-past-list">
           <article class="ecard" id="evento-palestina-36" data-date="2026-12-12">
-            <div class="poster p-date" style="background: var(--verde); color: var(--calce)"><b>12</b><span>DEC 2026</span></div>
+            <div class="poster poster-img"><img width="399" height="501" src="/img/locandina-palestina36.jpg" alt="Poster of Palestine 36, a film by Annemarie Jacir, Saturday 12 December 2026 at 4 pm, special event with free-will donation" loading="lazy"></div>
             <div><p class="news-meta"><span class="chip">Cinema and awareness</span></p></div>
             <h3>Palestine 36</h3>
-            <p class="when">Assisi · 12 December 2026</p>
+            <p class="when">Assisi · Saturday 12 December 2026, 4 pm</p>
             <p class="desc" data-past-text="RE.VER was invited by Sedici Noni, a young cultural organisation founded to bring cinema back to Assisi after decades of absence. The screening of &lt;em&gt;Palestine 36&lt;/em&gt; by Annemarie Jacir was introduced by a short talk and followed by a Palestinian aperitivo. An evening of historical insight and discussion, with a fundraiser.">RE.VER has been invited by Sedici Noni, a young cultural organisation founded to bring cinema back to Assisi after decades of absence. The screening of <em>Palestine 36</em> by Annemarie Jacir will be introduced by a short talk and followed by a Palestinian aperitivo. An evening of historical insight and discussion, with a fundraiser.</p>
           </article>
           <article class="ecard" id="evento-pranzo-amicizia" data-date="2026-12-24">
