@@ -559,6 +559,52 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
 .car-video { background: #000; border-radius: 18px; overflow: hidden; }
 .car-video video { height: 100%; width: auto; aspect-ratio: 53 / 30; display: block; background: #000; }
 @media (max-width: 700px) { .car-video video { width: 100%; height: 100%; object-fit: contain; } }
+
+/* --- Galleria progetti ed eventi in home, 9.12 --- */
+.pe-gallery { padding-block: clamp(8px, 2vw, 24px) clamp(40px, 6vw, 72px); }
+.pe-gallery .carousel { margin-top: 0; }
+.pe-gallery h2 { margin: 0; }
+.car-slide.pcard { height: auto; width: clamp(240px, 24vw, 320px); display: grid; gap: 12px; align-content: start; text-decoration: none; color: inherit; border-radius: 20px; }
+.pcard .pc-media { display: block; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--rosa); }
+.pcard .pc-media img { width: 100%; height: 100%; max-width: 100%; object-fit: cover; border-radius: 0; transition: transform .4s ease; }
+.pcard:hover .pc-media img { transform: scale(1.04); }
+.pcard .pc-sym { display: grid; place-items: center; }
+.pcard .pc-sym .sym { width: 58%; height: auto; }
+.pcard .pc-date { display: grid; place-content: center; text-align: center; font-family: var(--display); }
+.pcard .pc-date b { font-size: clamp(4rem, 7vw, 6rem); line-height: 1; }
+.pcard .pc-date span { font-weight: 700; letter-spacing: .08em; }
+.pcard .pc-body { display: grid; gap: 6px; justify-items: start; }
+.pcard .pc-title { font-weight: 700; font-size: 1.2rem; line-height: 1.25; color: var(--verde); }
+.pcard .pc-meta { font-size: .95rem; line-height: 1.4; opacity: .85; }
+.pcard:focus-visible { outline: 3px solid var(--verde); outline-offset: 4px; }
+@media (max-width: 700px) { .car-slide.pcard { width: 72vw; aspect-ratio: auto; } .pcard .pc-media img { height: 100%; } }
+@media (prefers-reduced-motion: reduce) { .pcard .pc-media img { transition: none; } }
+.car-slide.pcard { border: 0; background: none; }
+.pe-gallery .car-track { border-radius: 0; padding-bottom: 6px; }
+.copyline { display: inline-flex; align-items: center; gap: .3em; }
+.copy-sym { width: .95em; height: .95em; flex: none; }
+
+/* --- Manifesto, 9.12 --- */
+.manifesto .wrap { display: grid; gap: clamp(22px, 3vw, 34px); }
+.mf-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+.manifesto .eyebrow { color: var(--germ); margin: 0; }
+.mf-switch { display: inline-flex; border: 2px solid var(--calce); border-radius: 999px; padding: 3px; gap: 3px; }
+.mf-switch button { border: 0; border-radius: 999px; padding: 8px 16px; background: transparent; color: var(--calce); font: 700 .95rem var(--body); cursor: pointer; }
+.mf-switch button[aria-pressed="true"] { background: var(--calce); color: var(--verde); }
+.mf-switch button:focus-visible { outline: 3px solid var(--germ); outline-offset: 2px; }
+.mf { display: grid; gap: clamp(24px, 3.4vw, 40px); }
+.mf h2 { margin: 0; color: var(--calce); text-wrap: balance; }
+.mf h3 { margin: 0 0 10px; color: var(--germ); font-size: clamp(1.2rem, 1.8vw, 1.45rem); }
+.mf p { margin: 0; }
+.mf-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(22px, 4vw, 56px); }
+.mf-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mf-block p + p { margin-top: 12px; }
+.mf-pill { margin: 0 !important; }
+.mf-ways { margin-top: -8px; }
+.mf-ways .way { background: var(--rosa); color: var(--ink); }
+.mf-ways .way h4 { margin: 0; color: var(--verde); font-size: 1.15rem; }
+.mf-close { font-family: var(--display); color: var(--rosa); font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.2; max-width: 30ch; text-wrap: balance; }
+@media (max-width: 900px) { .mf-cols, .mf-cols-3 { grid-template-columns: 1fr; } }
 </style>
 <script>
 (function () { try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); } catch (e) {} })();
@@ -671,7 +717,7 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
       </div>
       <div>
         <h4>Il sito</h4>
-        <ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/cosa-facciamo/">Cosa facciamo</a></li><li><a href="/progetti/">Progetti</a></li><li><a href="/news-ed-eventi/">News ed eventi</a></li><li><a href="/collabora/">Collabora con noi</a></li><li><a href="/sostienici/">Sostienici</a></li></ul>
+        <ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/chi-siamo/#manifesto">Manifesto</a></li><li><a href="/cosa-facciamo/">Cosa facciamo</a></li><li><a href="/progetti/">Progetti</a></li><li><a href="/news-ed-eventi/">News ed eventi</a></li><li><a href="/collabora/">Collabora con noi</a></li><li><a href="/sostienici/">Sostienici</a></li></ul>
       </div>
       <div>
         <h4>Seguici</h4>
@@ -683,7 +729,7 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
       </div>
     </div>
     <div class="legal">
-      <span>© 2026 RE.VER ITALIA ETS</span>
+      <span class="copyline"><svg class="copy-sym" viewBox="0 0 24 24" role="img" aria-label="Copyright"><circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.6 9.2a4.6 4.6 0 1 0 0 5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg> 2026 RE.VER ITALIA ETS</span>
       <a href="/privacy/">Privacy policy</a><a href="/privacy/#cookie">Cookie policy</a>
     </div>
     <div class="foot-logo" aria-hidden="true"><svg class="logo" viewBox="221 1296 2891 624" role="img" aria-label="RE.VER"><path d="M1414 1789L1413 1790L1403 1791L1387 1798L1381 1802L1368 1815L1363 1822L1356 1839L1355 1852L1354 1853L1355 1867L1358 1878L1367 1894L1380 1907L1391 1914L1405 1919L1431 1920L1445 1916L1459 1908L1475 1891L1482 1878L1485 1867L1485 1861L1486 1860L1485 1843L1482 1832L1476 1820L1471 1813L1461 1803L1454 1798L1438 1791L1428 1789ZM2646 1343L2627 1361L2616 1376L2605 1400L2598 1426L2596 1446L2595 1447L2595 1460L2594 1461L2595 1490L2603 1516L2612 1534L2625 1553L2641 1569L2650 1576L2664 1585L2678 1592L2677 1593L2659 1593L2658 1594L2647 1594L2646 1595L2634 1596L2608 1604L2600 1608L2587 1618L2581 1626L2576 1639L2576 1644L2575 1645L2575 1908L2684 1908L2684 1702L2685 1701L3001 1701L3002 1702L3002 1907L3003 1908L3111 1908L3112 1907L3112 1296L2807 1296L2806 1297L2781 1298L2780 1299L2772 1299L2771 1300L2744 1303L2710 1311L2685 1320L2662 1332ZM2706 1460L2711 1450L2719 1439L2729 1429L2737 1423L2755 1414L2783 1407L2802 1406L2803 1405L3001 1405L3002 1406L3002 1590L3001 1591L2798 1591L2797 1590L2786 1590L2770 1587L2748 1579L2737 1573L2726 1565L2713 1552L2705 1540L2702 1533L2698 1516L2698 1496L2699 1495L2700 1480ZM2036 1296L2036 1908L2521 1908L2521 1799L2146 1799L2145 1798L2145 1640L2146 1639L2486 1639L2486 1530L2146 1530L2145 1529L2145 1406L2146 1405L2521 1405L2521 1296ZM1368 1296L1370 1304L1374 1312L1375 1317L1388 1349L1398 1378L1402 1386L1412 1415L1416 1423L1426 1452L1430 1460L1431 1465L1455 1526L1465 1555L1469 1563L1479 1592L1483 1600L1493 1629L1497 1637L1507 1666L1511 1674L1512 1679L1536 1740L1546 1769L1550 1777L1560 1806L1564 1814L1566 1822L1568 1825L1598 1907L1599 1908L1792 1908L1811 1860L1824 1823L1828 1815L1841 1778L1845 1770L1861 1725L1865 1717L1878 1680L1882 1672L1895 1635L1899 1627L1912 1590L1916 1582L1929 1545L1933 1537L1946 1500L1950 1492L1963 1455L1967 1447L1980 1410L1984 1402L2017 1312L2021 1304L2023 1296L1915 1296L1887 1372L1877 1396L1876 1401L1866 1425L1865 1430L1863 1433L1862 1438L1849 1470L1848 1475L1844 1483L1834 1512L1830 1520L1820 1549L1816 1557L1806 1586L1791 1623L1781 1652L1777 1660L1767 1689L1763 1697L1753 1726L1749 1734L1739 1763L1735 1771L1725 1800L1721 1808L1671 1808L1669 1805L1477 1296ZM816 1296L816 1908L1302 1908L1302 1799L927 1799L926 1798L926 1640L927 1639L1266 1639L1266 1530L927 1530L926 1529L926 1406L927 1405L1302 1405L1302 1296ZM221 1296L221 1908L329 1908L330 1907L330 1702L331 1701L647 1701L648 1702L648 1908L757 1908L757 1643L754 1632L747 1620L737 1611L724 1604L707 1598L693 1595L674 1594L673 1593L656 1593L655 1592L670 1584L685 1574L698 1563L708 1552L722 1531L731 1512L736 1496L737 1486L738 1485L738 1455L737 1454L737 1444L736 1443L736 1436L733 1420L723 1389L715 1374L707 1363L690 1346L681 1339L667 1330L645 1319L615 1309L569 1300L541 1298L540 1297L527 1297L526 1296ZM330 1406L331 1405L529 1405L530 1406L541 1406L542 1407L555 1408L580 1415L592 1421L602 1428L615 1441L626 1459L631 1474L633 1484L633 1491L634 1492L634 1519L630 1534L621 1550L604 1567L582 1580L569 1585L553 1589L535 1590L534 1591L331 1591L330 1590Z" fill="currentColor"></path></svg></div>
@@ -695,8 +741,8 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
   var root = document.documentElement;
   var reduce = !root.classList.contains("anim");
   var views = ["home", "chi-siamo", "cosa-facciamo", "progetti", "news-eventi", "manara", "hearing-and-beyond", "collabora", "sostienici", "privacy"];
-  var alias = { modulo: "collabora", cookie: "privacy", "sostieni-hb": "hearing-and-beyond", "galleria-hb": "hearing-and-beyond", "galleria-mostro": "news-eventi", "galleria-aquiloni": "news-eventi", "galleria-mariam": "news-eventi", "progetti-eventi": "progetti", eventi: "news-eventi", evento: "news-eventi", partnership: "chi-siamo", contatti: "collabora", trasparenza: "sostienici" };
-  var anchor = { eventi: "sec-eventi", modulo: "modulo", cookie: "cookie", "sostieni-hb": "sostieni-hb", "galleria-hb": "galleria-hb", "galleria-mostro": "galleria-mostro", "galleria-aquiloni": "galleria-aquiloni", "galleria-mariam": "galleria-mariam" };
+  var alias = { modulo: "collabora", cookie: "privacy", "sostieni-hb": "hearing-and-beyond", "galleria-hb": "hearing-and-beyond", "galleria-mostro": "news-eventi", "galleria-aquiloni": "news-eventi", "galleria-mariam": "news-eventi", "evento-aquiloni-perugia": "news-eventi", manifesto: "chi-siamo", "manifesto-en": "chi-siamo", "progetti-eventi": "progetti", eventi: "news-eventi", evento: "news-eventi", partnership: "chi-siamo", contatti: "collabora", trasparenza: "sostienici" };
+  var anchor = { eventi: "sec-eventi", modulo: "modulo", cookie: "cookie", "sostieni-hb": "sostieni-hb", "galleria-hb": "galleria-hb", "galleria-mostro": "galleria-mostro", "galleria-aquiloni": "galleria-aquiloni", "galleria-mariam": "galleria-mariam", "evento-aquiloni-perugia": "evento-aquiloni-perugia", manifesto: "manifesto", "manifesto-en": "manifesto" };
   var titles = { home: "RE.VER ITALIA ETS · Innovazione sociale ad Assisi", "chi-siamo": "Chi siamo · RE.VER", "cosa-facciamo": "Cosa facciamo · RE.VER", progetti: "Progetti · RE.VER", "news-eventi": "News ed eventi · RE.VER", manara: "MANARA, educazione a Gaza · RE.VER", "hearing-and-beyond": "Hearing & Beyond, Vietnam · RE.VER", collabora: "Collabora con noi · RE.VER", sostienici: "Sostienici · RE.VER", privacy: "Privacy e cookie · RE.VER" };
   var nav = document.getElementById("nav");
   var menuBtn = document.getElementById("menu-btn");
@@ -830,6 +876,17 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
     var t; track.addEventListener("scroll", function () { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
     window.addEventListener("resize", update); update();
   });
+
+  /* Manifesto IT / EN */
+  (function () {
+    var btns = document.querySelectorAll("[data-mf-btn]"); if (!btns.length) return;
+    function setLang(l) {
+      document.querySelectorAll("[data-mf]").forEach(function (d) { d.hidden = d.getAttribute("data-mf") !== l; });
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mf-btn") === l ? "true" : "false"); });
+    }
+    btns.forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-mf-btn")); }); });
+    if (location.hash === "#manifesto-en") setLang("en");
+  })();
 
   /* Copia indirizzo email */
   document.querySelectorAll("[data-copy]").forEach(function (b) {
