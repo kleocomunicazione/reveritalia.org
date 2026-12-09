@@ -141,7 +141,7 @@ nav.main a.cta:hover { background: var(--coppo); color: var(--ink); }
 .stack-section { padding-block: 0 clamp(64px, 10vw, 140px); }
 .stack-cards { display: grid; gap: 28px; }
 .scard { position: sticky; top: calc(var(--hdr) + 16px + var(--k, 0) * 20px); border-radius: 28px; overflow: hidden; min-height: min(600px, 78vh); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); transform-origin: 50% 0; will-change: transform; box-shadow: 0 -10px 34px rgba(0, 40, 6, .1); }
-.scard::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--dim, 0); pointer-events: none; }
+.scard::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: var(--dim, 0); pointer-events: none; }
 .scard .sc-media { position: relative; min-height: 280px; overflow: hidden; }
 .scard .sc-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .scard .sc-media:not(:has(img)) { display: grid; place-items: center; padding: 8%; }
@@ -561,8 +561,8 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
 .ecard .poster.poster-img img { object-position: center top; }
 #sec-gallerie .carousel + .carousel { margin-top: clamp(40px, 5vw, 64px); }
 .car-title { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2rem); }
-.car-video { background: #000; border-radius: 18px; overflow: hidden; }
-.car-video video { height: 100%; width: auto; aspect-ratio: 53 / 30; display: block; background: #000; }
+.car-video { background: var(--ink); border-radius: 18px; overflow: hidden; }
+.car-video video { height: 100%; width: auto; aspect-ratio: 53 / 30; display: block; background: var(--ink); }
 @media (max-width: 700px) { .car-video video { width: 100%; height: 100%; object-fit: contain; } }
 
 .copyline { display: inline-flex; align-items: center; gap: .3em; }
@@ -658,7 +658,7 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
 /* --- Selettore lingua, 9.12 --- */
 header.site .brand { order: 0; }
 nav.main { order: 1; }
-.lang-switch { order: 2; display: flex; align-items: center; gap: 2px; margin-left: 6px; flex: none; }
+.lang-switch { order: 2; display: flex; align-items: center; gap: 1px; margin-left: 6px; flex: none; }
 .menu-btn { order: 3; }
 .lang-switch a { font-size: .78rem; font-weight: 700; letter-spacing: .06em; padding: 6px 7px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; }
 .lang-switch a:hover { color: var(--verde); }
@@ -675,20 +675,43 @@ nav.main { order: 1; }
 .show-sec .hs-art .sym { width: auto; height: clamp(120px, 17vw, 240px); max-height: 80%; }
 @media (max-width: 700px) { .show-sec .hs-design { grid-template-columns: 1fr; } .show-sec .hs-art .sym { height: auto; width: 44%; max-height: none; } }
 .hs-overlay { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 5px 6px 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.hs-overlay .hs-dots { gap: 10px; margin: 0; flex-wrap: nowrap; }
-.hs-overlay .hs-dot { width: 8px; height: 8px; border-width: 1.5px; }
-.hs-overlay .hs-dot[aria-current="true"] { width: 20px; }
-.hs-overlay .hs-dot::after { inset: -8px; }
+.hs-overlay .hs-dots { gap: 0; margin: 0; flex-wrap: nowrap; }
+.hs-overlay .hs-dot { width: 24px; height: 24px; border: 0; border-radius: 999px; background: transparent; display: grid; place-items: center; }
+.hs-overlay .hs-dot::after { content: none; }
+.hs-overlay .hs-dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; border: 1.5px solid var(--verde); box-sizing: border-box; transition: width .25s; }
+.hs-overlay .hs-dot[aria-current="true"] { width: 30px; background: transparent; }
+.hs-overlay .hs-dot[aria-current="true"]::before { width: 20px; background: var(--verde); }
 .hs-overlay .hs-ctrl { gap: 2px; }
 .hs-overlay .hs-btn { width: 28px; height: 28px; border: 0; background: transparent; font-size: .8rem; color: var(--verde); }
 .hs-overlay .hs-btn:hover { background: var(--verde); color: var(--calce); }
-@media (max-width: 700px) { .hs-overlay { top: 10px; right: 10px; gap: 6px; padding-left: 10px; } .hs-overlay .hs-dots { gap: 8px; } }
+@media (max-width: 700px) { .hs-overlay { top: 10px; right: 10px; gap: 4px; padding-left: 6px; } }
 
 /* --- Logo Kleo e locandina Palestina 36, 9.12 --- */
 .plogo-img { padding: 18px 22px; }
 .plogo-img .kleo-logo { width: 100%; height: auto; display: block; }
 .hs-art .hs-poster { height: clamp(150px, 20vw, 280px); width: auto; max-width: 100%; object-fit: contain; border-radius: 10px; display: block; }
 @media (max-width: 700px) { .show-sec .hs-art .hs-poster { height: 150px; } }
+
+/* --- Hero neutra in pila, 9.12 --- */
+.hero-stack { padding-block: clamp(56px, 9vw, 128px) clamp(56px, 8vw, 112px); border-bottom: 1px solid var(--line); }
+.hero-stack .wrap { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
+.hero-stack .hs-left { display: grid; gap: clamp(16px, 2vw, 24px); min-width: 0; }
+.hero-stack .eyebrow { margin: 0; }
+.hero-stack .hs-left { container-type: inline-size; }
+.h-stack { margin: 0; font-size: clamp(2.6rem, 7vw, 7rem); font-size: min(8.2rem, 15.4cqi); line-height: .9; letter-spacing: -.02em; color: var(--verde); }
+.h-stack span { display: block; white-space: nowrap; }
+.h-stack i { font-style: normal; color: var(--coppo); }
+.hero-stack .hs-right { display: grid; gap: 18px; padding-top: 22px; border-top: 2px solid var(--verde); min-width: 0; }
+.hero-stack .hero-tag { justify-self: start; text-align: left; margin: 0; font-weight: 700; color: var(--verde); font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
+.hero-stack .hero-desc { margin: 0; }
+.hero-btns-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.hero-btns-stack .btn.primary { flex-basis: 100%; justify-content: center; }
+.hero-btns-stack .btn.ghost { flex-basis: 100%; justify-content: center; }
+@media (max-width: 900px) {
+  .hero-stack .wrap { grid-template-columns: 1fr; align-items: start; }
+}
+
+@media (max-width: 370px) { header.site .wrap { gap: 6px; } .lang-switch { margin-right: 2px; } .lang-switch a { padding-inline: 2px; min-width: 24px; text-align: center; font-size: .72rem; } .menu-btn { padding: 7px 11px; } header.site .brand .logo { width: 96px; } }
 </style>
 <script>
 (function () { try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); } catch (e) {} })();
@@ -736,7 +759,7 @@ nav.main { order: 1; }
       <div class="prose">
         <p>En collaboration avec l’ONG française Super Novae, RE.VER veut contribuer à la continuité éducative des enfants de Gaza en soutenant des espaces d’apprentissage temporaires qui associent activités pédagogiques, soutien psychosocial, distribution de goûters et de fournitures scolaires.</p>
         <p>Dans un contexte où l’accès à l’école est compromis, ces espaces offrent aux enfants la possibilité d’apprendre, de jouer, de retrouver d’autres enfants et de vivre des moments de quotidien dans un environnement protégé.</p>
-        <div class="qr-box" style="background: var(--rosa)"><img class="qr-img" src="/img/qr-manara.png" alt="Code QR pour soutenir MANARA" width="140" height="140" style="flex: 0 0 auto; width: 140px; height: 140px; border-radius: 12px; background: #fff"><p><strong>Scannez le code pour soutenir MANARA</strong>, ou <a href="https://linkme.bio/re.ver_ngo" target="_blank" rel="noopener" style="font-weight: 700; color: var(--verde)">ouvrez la page de don ↗</a>.</p></div>
+        <div class="qr-box" style="background: var(--rosa)"><img class="qr-img" src="/img/qr-manara.png" alt="Code QR pour soutenir MANARA" width="140" height="140" style="flex: 0 0 auto; width: 140px; height: 140px; border-radius: 12px; background: var(--calce)"><p><strong>Scannez le code pour soutenir MANARA</strong>, ou <a href="https://linkme.bio/re.ver_ngo" target="_blank" rel="noopener" style="font-weight: 700; color: var(--verde)">ouvrez la page de don ↗</a>.</p></div>
         <div class="btns"><a class="btn primary" href="/fr/nous-soutenir/">Soutenir MANARA</a></div>
         <p></p>
       </div>

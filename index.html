@@ -142,7 +142,7 @@ nav.main a.cta:hover { background: var(--coppo); color: var(--ink); }
 .stack-section { padding-block: 0 clamp(64px, 10vw, 140px); }
 .stack-cards { display: grid; gap: 28px; }
 .scard { position: sticky; top: calc(var(--hdr) + 16px + var(--k, 0) * 20px); border-radius: 28px; overflow: hidden; min-height: min(600px, 78vh); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); transform-origin: 50% 0; will-change: transform; box-shadow: 0 -10px 34px rgba(0, 40, 6, .1); }
-.scard::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--dim, 0); pointer-events: none; }
+.scard::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: var(--dim, 0); pointer-events: none; }
 .scard .sc-media { position: relative; min-height: 280px; overflow: hidden; }
 .scard .sc-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .scard .sc-media:not(:has(img)) { display: grid; place-items: center; padding: 8%; }
@@ -562,8 +562,8 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
 .ecard .poster.poster-img img { object-position: center top; }
 #sec-gallerie .carousel + .carousel { margin-top: clamp(40px, 5vw, 64px); }
 .car-title { margin: 0; font-size: clamp(1.4rem, 2.4vw, 2rem); }
-.car-video { background: #000; border-radius: 18px; overflow: hidden; }
-.car-video video { height: 100%; width: auto; aspect-ratio: 53 / 30; display: block; background: #000; }
+.car-video { background: var(--ink); border-radius: 18px; overflow: hidden; }
+.car-video video { height: 100%; width: auto; aspect-ratio: 53 / 30; display: block; background: var(--ink); }
 @media (max-width: 700px) { .car-video video { width: 100%; height: 100%; object-fit: contain; } }
 
 .copyline { display: inline-flex; align-items: center; gap: .3em; }
@@ -659,7 +659,7 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
 /* --- Selettore lingua, 9.12 --- */
 header.site .brand { order: 0; }
 nav.main { order: 1; }
-.lang-switch { order: 2; display: flex; align-items: center; gap: 2px; margin-left: 6px; flex: none; }
+.lang-switch { order: 2; display: flex; align-items: center; gap: 1px; margin-left: 6px; flex: none; }
 .menu-btn { order: 3; }
 .lang-switch a { font-size: .78rem; font-weight: 700; letter-spacing: .06em; padding: 6px 7px; border-radius: 999px; color: var(--ink-soft); text-decoration: none; }
 .lang-switch a:hover { color: var(--verde); }
@@ -676,20 +676,43 @@ nav.main { order: 1; }
 .show-sec .hs-art .sym { width: auto; height: clamp(120px, 17vw, 240px); max-height: 80%; }
 @media (max-width: 700px) { .show-sec .hs-design { grid-template-columns: 1fr; } .show-sec .hs-art .sym { height: auto; width: 44%; max-height: none; } }
 .hs-overlay { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 5px 6px 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.hs-overlay .hs-dots { gap: 10px; margin: 0; flex-wrap: nowrap; }
-.hs-overlay .hs-dot { width: 8px; height: 8px; border-width: 1.5px; }
-.hs-overlay .hs-dot[aria-current="true"] { width: 20px; }
-.hs-overlay .hs-dot::after { inset: -8px; }
+.hs-overlay .hs-dots { gap: 0; margin: 0; flex-wrap: nowrap; }
+.hs-overlay .hs-dot { width: 24px; height: 24px; border: 0; border-radius: 999px; background: transparent; display: grid; place-items: center; }
+.hs-overlay .hs-dot::after { content: none; }
+.hs-overlay .hs-dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; border: 1.5px solid var(--verde); box-sizing: border-box; transition: width .25s; }
+.hs-overlay .hs-dot[aria-current="true"] { width: 30px; background: transparent; }
+.hs-overlay .hs-dot[aria-current="true"]::before { width: 20px; background: var(--verde); }
 .hs-overlay .hs-ctrl { gap: 2px; }
 .hs-overlay .hs-btn { width: 28px; height: 28px; border: 0; background: transparent; font-size: .8rem; color: var(--verde); }
 .hs-overlay .hs-btn:hover { background: var(--verde); color: var(--calce); }
-@media (max-width: 700px) { .hs-overlay { top: 10px; right: 10px; gap: 6px; padding-left: 10px; } .hs-overlay .hs-dots { gap: 8px; } }
+@media (max-width: 700px) { .hs-overlay { top: 10px; right: 10px; gap: 4px; padding-left: 6px; } }
 
 /* --- Logo Kleo e locandina Palestina 36, 9.12 --- */
 .plogo-img { padding: 18px 22px; }
 .plogo-img .kleo-logo { width: 100%; height: auto; display: block; }
 .hs-art .hs-poster { height: clamp(150px, 20vw, 280px); width: auto; max-width: 100%; object-fit: contain; border-radius: 10px; display: block; }
 @media (max-width: 700px) { .show-sec .hs-art .hs-poster { height: 150px; } }
+
+/* --- Hero neutra in pila, 9.12 --- */
+.hero-stack { padding-block: clamp(56px, 9vw, 128px) clamp(56px, 8vw, 112px); border-bottom: 1px solid var(--line); }
+.hero-stack .wrap { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
+.hero-stack .hs-left { display: grid; gap: clamp(16px, 2vw, 24px); min-width: 0; }
+.hero-stack .eyebrow { margin: 0; }
+.hero-stack .hs-left { container-type: inline-size; }
+.h-stack { margin: 0; font-size: clamp(2.6rem, 7vw, 7rem); font-size: min(8.2rem, 15.4cqi); line-height: .9; letter-spacing: -.02em; color: var(--verde); }
+.h-stack span { display: block; white-space: nowrap; }
+.h-stack i { font-style: normal; color: var(--coppo); }
+.hero-stack .hs-right { display: grid; gap: 18px; padding-top: 22px; border-top: 2px solid var(--verde); min-width: 0; }
+.hero-stack .hero-tag { justify-self: start; text-align: left; margin: 0; font-weight: 700; color: var(--verde); font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
+.hero-stack .hero-desc { margin: 0; }
+.hero-btns-stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.hero-btns-stack .btn.primary { flex-basis: 100%; justify-content: center; }
+.hero-btns-stack .btn.ghost { flex-basis: 100%; justify-content: center; }
+@media (max-width: 900px) {
+  .hero-stack .wrap { grid-template-columns: 1fr; align-items: start; }
+}
+
+@media (max-width: 370px) { header.site .wrap { gap: 6px; } .lang-switch { margin-right: 2px; } .lang-switch a { padding-inline: 2px; min-width: 24px; text-align: center; font-size: .72rem; } .menu-btn { padding: 7px 11px; } header.site .brand .logo { width: 96px; } }
 </style>
 <script>
 (function () { try { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim"); } catch (e) {} })();
@@ -720,19 +743,17 @@ nav.main { order: 1; }
 <main id="main" tabindex="-1">
 <!-- ============ 01 · HOME ============ -->
 <div class="view" id="v-home" data-view="home">
-  <section class="hero hero-h">
+  <section class="hero hero-stack">
     <div class="wrap">
-      <p class="eyebrow">RE.VER ITALIA ETS</p>
-      <h1 class="h-hero hero-line">Sognare. Ricominciare. Rifiorire.</h1>
-      <div class="hero-row">
-        <p class="lead hero-desc">Associazione del Terzo settore nata ad Assisi: inclusione sociale, cultura e cooperazione internazionale.</p>
-        <p class="hero-tag">Da Assisi, dove le radici aprono orizzonti.</p>
-        <div class="btns hero-btns"><a class="btn primary" href="/chi-siamo/">Scopri chi siamo</a><a class="btn ghost" href="/sostienici/">Sostieni MANARA</a><a class="btn ghost" href="/progetti/hearing-and-beyond/#sostieni-hb">Sostieni Hearing &amp; Beyond</a></div>
+      <div class="hs-left">
+        <p class="eyebrow">RE.VER ITALIA ETS</p>
+        <h1 class="h-stack"><span>Sognare<i>.</i></span> <span>Ricominciare<i>.</i></span> <span>Rifiorire<i>.</i></span></h1>
       </div>
-      <figure class="hero-band">
-        <img width="2000" height="857" src="/img/hero-mostro-wide.jpg" alt="Nicola Pesaresi con il pupazzo e l’interprete di Lingua dei Segni Stefania Guarino durante lo spettacolo Il mostro mangia diritti ad Assisi">
-        <figcaption><a href="/news-ed-eventi/#galleria-mostro">Il mostro mangia diritti · Festa delle Storie, Assisi, 20 settembre 2026</a></figcaption>
-      </figure>
+      <div class="hs-right">
+        <p class="hero-tag">Da Assisi, dove le radici aprono orizzonti.</p>
+        <p class="lead hero-desc">Associazione del Terzo settore nata ad Assisi: inclusione sociale, cultura e cooperazione internazionale.</p>
+        <div class="hero-btns-stack"><a class="btn primary" href="/chi-siamo/">Scopri chi siamo</a><a class="btn ghost" href="/sostienici/">Sostieni MANARA</a><a class="btn ghost" href="/progetti/hearing-and-beyond/#sostieni-hb">Sostieni Hearing &amp; Beyond</a></div>
+      </div>
     </div>
   </section>
 
@@ -741,7 +762,7 @@ nav.main { order: 1; }
     <div class="wrap">
       <div class="stack-cards" id="stack-cards">
         <article class="scard sc-verde" style="--k: 0">
-          <div class="sc-media" style="color: var(--germ); --acc: var(--rosa)"><svg class="sym" viewBox="553 513 2226 2312" aria-hidden="true" focusable="false"><path d="M2598 1227L2542 1173L2513 1149L2475 1121L2438 1097L2398 1074L2352 1051L2313 1034L2263 1015L2214 999L2164 985L2105 971L1996 952L1894 942L1849 940L1765 940L1668 946L1563 960L1512 970L1454 984L1359 1014L1276 1048L1188 1093L1111 1141L1031 1201L955 1269L914 1311L880 1349L843 1394L809 1439L746 1533L688 1634L661 1688L637 1742L621 1782L599 1846L586 1891L573 1946L564 1996L557 2051L553 2111L553 2175L557 2230L561 2261L571 2314L583 2359L593 2389L613 2438L631 2474L668 2534L700 2576L729 2609L760 2640L799 2674L832 2699L870 2724L915 2749L954 2767L990 2781L1048 2799L1107 2812L1146 2818L1197 2823L1238 2825L1296 2824L1360 2818L1412 2809L1460 2797L1500 2784L1551 2763L1606 2734L1683 2687L1757 2637L1872 2552L1919 2521L1967 2493L2025 2464L2073 2444L2203 2401L2304 2362L2380 2325L2443 2287L2485 2257L2516 2232L2544 2207L2575 2176L2622 2121L2662 2064L2690 2016L2712 1972L2732 1925L2756 1852L2772 1777L2779 1710L2778 1627L2770 1564L2753 1493L2741 1457L2727 1422L2695 1358L2652 1292L2627 1260Z" fill="currentColor" fill-rule="evenodd"></path><path d="M2342 565L2321 586L2311 599L2301 615L2288 643L2281 665L2275 695L2274 736L2281 773L2288 793L2300 817L2318 843L2331 858L2366 890L2403 915L2443 934L2464 941L2491 947L2508 949L2536 949L2593 943L2616 938L2650 927L2679 913L2696 902L2712 889L2731 869L2748 844L2756 828L2766 800L2773 763L2773 729L2771 713L2762 679L2744 641L2718 606L2687 577L2651 553L2606 532L2563 519L2522 513L2470 514L2440 519L2417 525L2395 533L2374 543Z" fill="var(--acc, currentColor)" fill-rule="evenodd"></path></svg></div>
+          <div class="sc-media" style="color: var(--germ); --acc: var(--rosa)"><svg class="sym" viewBox="690 576 2088 2306" aria-hidden="true" focusable="false"><path d="M1662 809L1555 823L1513 831L1463 843L1377 870L1295 904L1209 949L1162 978L1121 1006L1085 1033L1045 1066L1014 1094L971 1137L911 1207L863 1274L814 1357L791 1403L771 1448L753 1494L735 1547L715 1621L705 1670L697 1722L690 1806L691 1909L701 2003L718 2091L732 2144L749 2197L768 2247L785 2286L804 2325L831 2374L876 2444L932 2517L969 2559L1006 2597L1072 2656L1137 2705L1191 2740L1233 2764L1276 2786L1320 2806L1402 2837L1490 2862L1540 2873L1593 2882L1610 2879L1618 2872L1622 2865L1632 2821L1651 2754L1694 2614L1719 2526L1739 2444L1752 2375L1760 2315L1766 2239L1766 2155L1764 2125L1759 2082L1750 2033L1707 1858L1643 1634L1617 1535L1607 1491L1593 1416L1582 1321L1580 1279L1581 1204L1586 1142L1594 1083L1615 979ZM1853 576L1758 896L1734 988L1713 1095L1705 1159L1701 1218L1701 1286L1705 1346L1713 1411L1728 1493L1758 1614L1831 1864L1860 1972L1875 2047L1884 2126L1886 2164L1886 2235L1882 2299L1875 2359L1864 2424L1851 2484L1832 2557L1812 2621L1807 2651L1913 2637L1997 2619L2050 2604L2092 2590L2141 2571L2188 2550L2263 2510L2297 2489L2345 2456L2384 2426L2424 2392L2485 2333L2546 2264L2603 2187L2646 2117L2687 2035L2718 1956L2745 1864L2759 1797L2778 1670L2778 1560L2773 1543L2771 1507L2763 1444L2755 1400L2741 1341L2716 1261L2682 1178L2660 1133L2637 1091L2588 1014L2531 940L2467 871L2398 809L2322 752L2287 729L2236 699L2177 669L2141 653L2098 636L2042 617L1967 597Z" fill="currentColor" fill-rule="evenodd"></path></svg></div>
           <div class="sc-body">
             <p class="eyebrow">Chi siamo</p>
             <h2>Dalle esperienze al territorio</h2>
@@ -777,7 +798,7 @@ nav.main { order: 1; }
           </div>
         </article>
         <article class="scard sc-rosa" style="--k: 3">
-          <div class="sc-media" style="color: var(--coppo)"><svg class="sym" viewBox="690 576 2088 2306" aria-hidden="true" focusable="false"><path d="M1662 809L1555 823L1513 831L1463 843L1377 870L1295 904L1209 949L1162 978L1121 1006L1085 1033L1045 1066L1014 1094L971 1137L911 1207L863 1274L814 1357L791 1403L771 1448L753 1494L735 1547L715 1621L705 1670L697 1722L690 1806L691 1909L701 2003L718 2091L732 2144L749 2197L768 2247L785 2286L804 2325L831 2374L876 2444L932 2517L969 2559L1006 2597L1072 2656L1137 2705L1191 2740L1233 2764L1276 2786L1320 2806L1402 2837L1490 2862L1540 2873L1593 2882L1610 2879L1618 2872L1622 2865L1632 2821L1651 2754L1694 2614L1719 2526L1739 2444L1752 2375L1760 2315L1766 2239L1766 2155L1764 2125L1759 2082L1750 2033L1707 1858L1643 1634L1617 1535L1607 1491L1593 1416L1582 1321L1580 1279L1581 1204L1586 1142L1594 1083L1615 979ZM1853 576L1758 896L1734 988L1713 1095L1705 1159L1701 1218L1701 1286L1705 1346L1713 1411L1728 1493L1758 1614L1831 1864L1860 1972L1875 2047L1884 2126L1886 2164L1886 2235L1882 2299L1875 2359L1864 2424L1851 2484L1832 2557L1812 2621L1807 2651L1913 2637L1997 2619L2050 2604L2092 2590L2141 2571L2188 2550L2263 2510L2297 2489L2345 2456L2384 2426L2424 2392L2485 2333L2546 2264L2603 2187L2646 2117L2687 2035L2718 1956L2745 1864L2759 1797L2778 1670L2778 1560L2773 1543L2771 1507L2763 1444L2755 1400L2741 1341L2716 1261L2682 1178L2660 1133L2637 1091L2588 1014L2531 940L2467 871L2398 809L2322 752L2287 729L2236 699L2177 669L2141 653L2098 636L2042 617L1967 597Z" fill="currentColor" fill-rule="evenodd"></path></svg></div>
+          <div class="sc-media" style="color: var(--coppo)"><svg class="sym" viewBox="553 513 2226 2312" aria-hidden="true" focusable="false"><path d="M2598 1227L2542 1173L2513 1149L2475 1121L2438 1097L2398 1074L2352 1051L2313 1034L2263 1015L2214 999L2164 985L2105 971L1996 952L1894 942L1849 940L1765 940L1668 946L1563 960L1512 970L1454 984L1359 1014L1276 1048L1188 1093L1111 1141L1031 1201L955 1269L914 1311L880 1349L843 1394L809 1439L746 1533L688 1634L661 1688L637 1742L621 1782L599 1846L586 1891L573 1946L564 1996L557 2051L553 2111L553 2175L557 2230L561 2261L571 2314L583 2359L593 2389L613 2438L631 2474L668 2534L700 2576L729 2609L760 2640L799 2674L832 2699L870 2724L915 2749L954 2767L990 2781L1048 2799L1107 2812L1146 2818L1197 2823L1238 2825L1296 2824L1360 2818L1412 2809L1460 2797L1500 2784L1551 2763L1606 2734L1683 2687L1757 2637L1872 2552L1919 2521L1967 2493L2025 2464L2073 2444L2203 2401L2304 2362L2380 2325L2443 2287L2485 2257L2516 2232L2544 2207L2575 2176L2622 2121L2662 2064L2690 2016L2712 1972L2732 1925L2756 1852L2772 1777L2779 1710L2778 1627L2770 1564L2753 1493L2741 1457L2727 1422L2695 1358L2652 1292L2627 1260Z" fill="currentColor" fill-rule="evenodd"></path><path d="M2342 565L2321 586L2311 599L2301 615L2288 643L2281 665L2275 695L2274 736L2281 773L2288 793L2300 817L2318 843L2331 858L2366 890L2403 915L2443 934L2464 941L2491 947L2508 949L2536 949L2593 943L2616 938L2650 927L2679 913L2696 902L2712 889L2731 869L2748 844L2756 828L2766 800L2773 763L2773 729L2771 713L2762 679L2744 641L2718 606L2687 577L2651 553L2606 532L2563 519L2522 513L2470 514L2440 519L2417 525L2395 533L2374 543Z" fill="var(--acc, currentColor)" fill-rule="evenodd"></path></svg></div>
           <div class="sc-body">
             <p class="eyebrow">News ed eventi</p>
             <h2>Le nostre iniziative in Umbria</h2>
