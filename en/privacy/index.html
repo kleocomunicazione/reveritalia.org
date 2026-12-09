@@ -868,9 +868,22 @@ nav.main { order: 1; }
       c.style.setProperty("--dim", (p * 0.28).toFixed(3));
     });
   }
+  /* Se una scheda e' piu' alta dello schermo (telefono), si ferma solo quando
+     il suo fondo e' visibile: cosi' la scheda successiva non copre il testo */
+  function setTops() {
+    cards.forEach(function (c) {
+      c.style.top = "";
+      var base = parseFloat(getComputedStyle(c).top) || 0;
+      var fit = window.innerHeight - c.offsetHeight - 12;
+      c.style.top = Math.min(base, fit) + "px";
+    });
+  }
   function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
+  window.addEventListener("resize", function () { setTops(); onScroll(); });
+  setTops();
+  window.addEventListener("load", setTops);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setTops);
 
   /* Eventi: in programma o realizzati in base alla data di oggi */
   var today = new Date(); today.setHours(0, 0, 0, 0);
