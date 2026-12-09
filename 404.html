@@ -216,7 +216,8 @@ form.contact label { display: grid; gap: 6px; font-weight: 700; font-size: .95re
 form.contact input, form.contact select, form.contact textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--calce); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; }
 form.contact input:focus, form.contact select:focus, form.contact textarea:focus { border-color: var(--verde); outline: none; }
 form.contact textarea { min-height: 130px; resize: vertical; }
-form.contact .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .9rem; color: var(--ink-soft); }
+form.contact .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .9rem; line-height: 1.7; color: var(--ink-soft); }
+form.contact .check a { padding-block: 4px; }
 form.contact .check input { width: auto; margin-top: 4px; }
 form.contact button { justify-self: start; cursor: pointer; font-family: var(--body); }
 .form-msg { font-size: .95rem; padding: 12px 14px; border-radius: 12px; background: var(--tint); }
@@ -610,8 +611,9 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
 .hs-date b { font-size: clamp(4rem, 10vw, 9.5rem); }
 .hs-date span { font-family: var(--body); font-weight: 700; letter-spacing: .12em; font-size: clamp(.9rem, 1.4vw, 1.2rem); margin-top: 10px; }
 .hs-ctrl { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
-.hs-dots { display: flex; gap: 8px; margin-right: auto; flex-wrap: wrap; }
-.hs-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--verde); background: transparent; padding: 0; cursor: pointer; }
+.hs-dots { display: flex; gap: 14px; margin-right: auto; flex-wrap: wrap; }
+.hs-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--verde); background: transparent; padding: 0; cursor: pointer; position: relative; }
+.hs-dot::after { content: ""; position: absolute; inset: -7px; }
 .hs-dot[aria-current="true"] { background: var(--verde); width: 30px; border-radius: 999px; }
 .hs-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--verde); background: var(--calce); color: var(--verde); font: 700 1rem var(--body); cursor: pointer; }
 .hs-btn:hover { background: var(--verde); color: var(--calce); }
@@ -709,7 +711,7 @@ nav.main { order: 1; }
         <span>Via Cardinale Raffaele Merry del Val, 10</span>
         <span>06081 Assisi (PG), Italia</span>
         <span>Codice fiscale 94192120544 · Repertorio RUNTS n. 151254</span>
-        <span>info@reveritalia.org</span>
+        <a href="mailto:info@reveritalia.org">info@reveritalia.org</a>
         <a href="/collabora/#modulo">Scrivici dal modulo</a>
       </div>
       <div>
@@ -854,6 +856,15 @@ nav.main { order: 1; }
       .catch(function () { say("err", "Invio non riuscito. Riprova o scrivici direttamente a info@reveritalia.org."); })
       .then(function () { btn.disabled = false; btn.textContent = "Invia il messaggio"; });
   });
+
+  /* Testi stagionali: dopo la data indicata mostra il testo alternativo */
+  (function () {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    document.querySelectorAll("[data-after-date]").forEach(function (el) {
+      var d = new Date(el.getAttribute("data-after-date") + "T00:00:00");
+      if (!isNaN(d) && today >= d) el.textContent = el.getAttribute("data-after-text");
+    });
+  })();
 
   /* Galleria a scorrimento nella hero */
   document.querySelectorAll(".hero-show").forEach(function (h) {

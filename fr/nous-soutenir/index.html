@@ -220,7 +220,8 @@ form.contact label { display: grid; gap: 6px; font-weight: 700; font-size: .95re
 form.contact input, form.contact select, form.contact textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--calce); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; }
 form.contact input:focus, form.contact select:focus, form.contact textarea:focus { border-color: var(--verde); outline: none; }
 form.contact textarea { min-height: 130px; resize: vertical; }
-form.contact .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .9rem; color: var(--ink-soft); }
+form.contact .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .9rem; line-height: 1.7; color: var(--ink-soft); }
+form.contact .check a { padding-block: 4px; }
 form.contact .check input { width: auto; margin-top: 4px; }
 form.contact button { justify-self: start; cursor: pointer; font-family: var(--body); }
 .form-msg { font-size: .95rem; padding: 12px 14px; border-radius: 12px; background: var(--tint); }
@@ -614,8 +615,9 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
 .hs-date b { font-size: clamp(4rem, 10vw, 9.5rem); }
 .hs-date span { font-family: var(--body); font-weight: 700; letter-spacing: .12em; font-size: clamp(.9rem, 1.4vw, 1.2rem); margin-top: 10px; }
 .hs-ctrl { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
-.hs-dots { display: flex; gap: 8px; margin-right: auto; flex-wrap: wrap; }
-.hs-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--verde); background: transparent; padding: 0; cursor: pointer; }
+.hs-dots { display: flex; gap: 14px; margin-right: auto; flex-wrap: wrap; }
+.hs-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--verde); background: transparent; padding: 0; cursor: pointer; position: relative; }
+.hs-dot::after { content: ""; position: absolute; inset: -7px; }
 .hs-dot[aria-current="true"] { background: var(--verde); width: 30px; border-radius: 999px; }
 .hs-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--verde); background: var(--calce); color: var(--verde); font: 700 1rem var(--body); cursor: pointer; }
 .hs-btn:hover { background: var(--verde); color: var(--calce); }
@@ -706,7 +708,7 @@ nav.main { order: 1; }
         <div class="amb-media" style="background: var(--verde); color: var(--rosa); "><svg class="sym" viewBox="488 550 2356 2477" aria-hidden="true" focusable="false"><path d="M1808 550L1792 556L1770 578L1757 602L1734 656L1703 747L1593 1094L1563 1174L1541 1223L1503 1292L1469 1341L1442 1371L1420 1389L1403 1400L1371 1415L1356 1420L1324 1427L1274 1432L1200 1431L1139 1424L1070 1411L942 1381L698 1320L652 1310L598 1301L533 1292L509 1292L499 1296L492 1303L488 1316L489 1326L492 1336L503 1354L552 1403L581 1429L899 1674L945 1712L993 1756L1041 1807L1084 1862L1110 1907L1119 1929L1126 1954L1130 1981L1130 2000L1125 2037L1115 2085L1095 2148L1071 2205L1032 2282L966 2399L871 2560L824 2645L809 2681L797 2721L796 2734L798 2745L802 2753L808 2759L813 2762L825 2765L842 2764L878 2753L911 2738L986 2692L1139 2593L1229 2537L1307 2493L1392 2452L1444 2432L1495 2420L1521 2417L1559 2417L1590 2421L1632 2433L1680 2457L1711 2479L1787 2543L1862 2611L1925 2674L2197 2965L2227 2991L2264 3019L2279 3026L2295 3027L2308 3021L2316 3013L2321 3002L2322 2969L2318 2942L2290 2832L2209 2587L2158 2425L2138 2351L2122 2273L2113 2196L2112 2137L2117 2100L2127 2066L2142 2035L2165 2003L2197 1972L2246 1934L2275 1914L2305 1896L2378 1860L2675 1726L2808 1663L2827 1651L2837 1641L2843 1629L2844 1615L2840 1601L2836 1595L2825 1586L2810 1580L2781 1575L2704 1566L2634 1560L2344 1547L2278 1540L2215 1529L2149 1512L2102 1495L2076 1482L2054 1468L2035 1453L2016 1434L1993 1403L1975 1366L1954 1299L1932 1216L1919 1153L1910 1094L1874 767L1852 631L1843 587L1834 565L1825 555L1816 551Z" fill="currentColor" fill-rule="evenodd"></path></svg></div>
         <div class="body">
           <p class="eyebrow">Campagne MANARA</p>
-          <h2>Un Noël pour les enfants de Gaza</h2>
+          <h2 data-after-date="2027-01-07" data-after-text="Éducation à Gaza">Un Noël pour les enfants de Gaza</h2>
           <p class="price">40 €</p>
           <p>Avec 40 euros, vous pouvez contribuer à couvrir un mois d’activités pour un enfant : douze séances d’apprentissage, des goûters, des fournitures scolaires, des activités ludiques et un soutien psychosocial dans un espace protégé. Ce montant correspond au coût mensuel moyen prévu par participant.</p>
           <p>La collecte soutient les espaces d’apprentissage temporaires du projet MANARA, en collaboration avec Super Novae et les partenaires locaux.</p>
@@ -746,7 +748,7 @@ nav.main { order: 1; }
         <span>Via Cardinale Raffaele Merry del Val, 10</span>
         <span>06081 Assisi (PG), Italie</span>
         <span>Code fiscal 94192120544 · Registre RUNTS n° 151254</span>
-        <span>info@reveritalia.org</span>
+        <a href="mailto:info@reveritalia.org">info@reveritalia.org</a>
         <a href="/fr/collaborer/#modulo">Nous écrire via le formulaire</a>
       </div>
       <div>
@@ -891,6 +893,15 @@ nav.main { order: 1; }
       .catch(function () { say("err", "L’envoi a échoué. Réessayez ou écrivez-nous directement à info@reveritalia.org."); })
       .then(function () { btn.disabled = false; btn.textContent = "Envoyer le message"; });
   });
+
+  /* Testi stagionali: dopo la data indicata mostra il testo alternativo */
+  (function () {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    document.querySelectorAll("[data-after-date]").forEach(function (el) {
+      var d = new Date(el.getAttribute("data-after-date") + "T00:00:00");
+      if (!isNaN(d) && today >= d) el.textContent = el.getAttribute("data-after-text");
+    });
+  })();
 
   /* Galleria a scorrimento nella hero */
   document.querySelectorAll(".hero-show").forEach(function (h) {

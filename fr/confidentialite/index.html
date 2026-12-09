@@ -220,7 +220,8 @@ form.contact label { display: grid; gap: 6px; font-weight: 700; font-size: .95re
 form.contact input, form.contact select, form.contact textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--calce); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; }
 form.contact input:focus, form.contact select:focus, form.contact textarea:focus { border-color: var(--verde); outline: none; }
 form.contact textarea { min-height: 130px; resize: vertical; }
-form.contact .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .9rem; color: var(--ink-soft); }
+form.contact .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .9rem; line-height: 1.7; color: var(--ink-soft); }
+form.contact .check a { padding-block: 4px; }
 form.contact .check input { width: auto; margin-top: 4px; }
 form.contact button { justify-self: start; cursor: pointer; font-family: var(--body); }
 .form-msg { font-size: .95rem; padding: 12px 14px; border-radius: 12px; background: var(--tint); }
@@ -614,8 +615,9 @@ footer.site .social { flex-direction: column; align-items: flex-start; }
 .hs-date b { font-size: clamp(4rem, 10vw, 9.5rem); }
 .hs-date span { font-family: var(--body); font-weight: 700; letter-spacing: .12em; font-size: clamp(.9rem, 1.4vw, 1.2rem); margin-top: 10px; }
 .hs-ctrl { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
-.hs-dots { display: flex; gap: 8px; margin-right: auto; flex-wrap: wrap; }
-.hs-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--verde); background: transparent; padding: 0; cursor: pointer; }
+.hs-dots { display: flex; gap: 14px; margin-right: auto; flex-wrap: wrap; }
+.hs-dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--verde); background: transparent; padding: 0; cursor: pointer; position: relative; }
+.hs-dot::after { content: ""; position: absolute; inset: -7px; }
 .hs-dot[aria-current="true"] { background: var(--verde); width: 30px; border-radius: 999px; }
 .hs-btn { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--verde); background: var(--calce); color: var(--verde); font: 700 1rem var(--body); cursor: pointer; }
 .hs-btn:hover { background: var(--verde); color: var(--calce); }
@@ -728,7 +730,7 @@ nav.main { order: 1; }
         <p>Vous pouvez à tout moment nous demander d’accéder à vos données, de les rectifier, de les effacer, d’en limiter le traitement, de les recevoir dans un format lisible ou de vous opposer à leur traitement (articles 15 à 22 du RGPD). Il suffit d’écrire à info@reveritalia.org. Si vous estimez que le traitement n’est pas correct, vous pouvez introduire une réclamation auprès de l’autorité italienne de protection des données (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
 
         <h3>Liens vers d’autres sites</h3>
-        <p>Le site contient un lien vers notre profil Instagram, mais n’intègre aucun contenu d’Instagram. Si vous l’ouvrez, le traitement des données est régi par la politique de confidentialité de Meta.</p>
+        <p>Le site contient des liens vers d’autres sites : nos profils Instagram, Facebook et LinkedIn, les pages de don sur PayPal et linkme.bio, ainsi que les sites de Hearing &amp; Beyond et de Kleo. Le site n’intègre aucun contenu de ces services et ne leur transmet aucune donnée pendant la navigation. Si vous ouvrez l’un de ces liens, le traitement des données est régi par la politique de confidentialité du service concerné.</p>
 
         <h2 id="cookie">Politique en matière de cookies</h2>
         <p>Ce site n’utilise pas de cookies de profilage, publicitaires ou statistiques, et ne charge aucun contenu ni service tiers pendant la navigation : même les polices de caractères sont hébergées sur le site. Le formulaire de contact n’envoie les données à Formspree que lorsque vous cliquez sur « Envoyer le message ». C’est pourquoi nous ne vous demandons aucun consentement aux cookies.</p>
@@ -750,7 +752,7 @@ nav.main { order: 1; }
         <span>Via Cardinale Raffaele Merry del Val, 10</span>
         <span>06081 Assisi (PG), Italie</span>
         <span>Code fiscal 94192120544 · Registre RUNTS n° 151254</span>
-        <span>info@reveritalia.org</span>
+        <a href="mailto:info@reveritalia.org">info@reveritalia.org</a>
         <a href="/fr/collaborer/#modulo">Nous écrire via le formulaire</a>
       </div>
       <div>
@@ -895,6 +897,15 @@ nav.main { order: 1; }
       .catch(function () { say("err", "L’envoi a échoué. Réessayez ou écrivez-nous directement à info@reveritalia.org."); })
       .then(function () { btn.disabled = false; btn.textContent = "Envoyer le message"; });
   });
+
+  /* Testi stagionali: dopo la data indicata mostra il testo alternativo */
+  (function () {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    document.querySelectorAll("[data-after-date]").forEach(function (el) {
+      var d = new Date(el.getAttribute("data-after-date") + "T00:00:00");
+      if (!isNaN(d) && today >= d) el.textContent = el.getAttribute("data-after-text");
+    });
+  })();
 
   /* Galleria a scorrimento nella hero */
   document.querySelectorAll(".hero-show").forEach(function (h) {
