@@ -10,7 +10,7 @@
   var menuBtn = document.getElementById("menu-btn");
   var hdr = document.getElementById("hdr");
 
-  var loader = null;
+  var loader = document.getElementById("loader");
   var done = false;
   function finishLoader() {
     if (done) return; done = true;
