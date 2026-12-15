@@ -163,7 +163,7 @@
     function stop() { clearTimeout(timer); timer = null; }
     function tick() { show(i + 1); timer = setTimeout(tick, DELAY); }
     function start() { stop(); if (!userPaused && !hover && !document.hidden) { timer = setTimeout(tick, DELAY + (first ? OFFSET : 0)); first = false; } }
-    function setPaused(p) { userPaused = p; pb.textContent = p ? "▶" : "❚❚"; pb.setAttribute("aria-label", p ? "Riprendi lo scorrimento" : "Metti in pausa lo scorrimento"); start(); }
+    function setPaused(p) { userPaused = p; pb.innerHTML = p ? '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3v10l8-5z"/></svg>' : '<svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>'; pb.setAttribute("aria-label", p ? "Riprendi lo scorrimento" : "Metti in pausa lo scorrimento"); start(); }
     h.querySelector(".hs-prev").addEventListener("click", function () { show(i - 1); start(); });
     h.querySelector(".hs-next").addEventListener("click", function () { show(i + 1); start(); });
     dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k); start(); }); });
