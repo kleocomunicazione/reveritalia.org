@@ -8,6 +8,22 @@
   var titles = { home: "RE.VER ITALIA ETS | Innovation sociale à Assise", "chi-siamo": "Qui sommes-nous | RE.VER", "cosa-facciamo": "Ce que nous faisons | RE.VER", progetti: "Projets | RE.VER", "news-eventi": "Actualités et événements | RE.VER", manara: "MANARA, éducation à Gaza | RE.VER", "hearing-and-beyond": "Hearing & Beyond, Vietnam | RE.VER", "news-palestina-36": "Palestine 36, salle comble | RE.VER", collabora: "Collaborer avec nous | RE.VER", sostienici: "Nous soutenir | RE.VER", privacy: "Confidentialité et cookies | RE.VER" };
   var nav = document.getElementById("nav");
   var menuBtn = document.getElementById("menu-btn");
+  var drawer = document.getElementById("drawer"), dBd = document.getElementById("drawer-bd"), dClose = document.getElementById("drawer-close");
+  function openDrawer() {
+    var sw = window.innerWidth - document.documentElement.clientWidth;
+    document.documentElement.style.overflow = "hidden";
+    if (sw > 0) document.documentElement.style.paddingRight = sw + "px";
+    drawer.classList.add("open"); dBd.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false"); menuBtn.setAttribute("aria-expanded", "true");
+    setTimeout(function () { dClose.focus(); }, 80);
+  }
+  function closeDrawer(restore) {
+    if (!drawer.classList.contains("open")) return;
+    drawer.classList.remove("open"); dBd.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true"); menuBtn.setAttribute("aria-expanded", "false");
+    document.documentElement.style.overflow = ""; document.documentElement.style.paddingRight = "";
+    if (restore !== false) menuBtn.focus();
+  }
   var hdr = document.getElementById("hdr");
 
   var loader = document.getElementById("loader");
@@ -29,6 +45,15 @@
 
   /* Carte che si impilano */
   var cards = Array.prototype.slice.call(document.querySelectorAll("#stack-cards .scard"));
+  /* v2: righe degli eventi che si rivelano allo scorrimento */
+  var scs = Array.prototype.slice.call(document.querySelectorAll("#sec-eventi .ecard"));
+  if (reduce || !("IntersectionObserver" in window)) scs.forEach(function (c) { c.classList.add("in"); });
+  else {
+    var scIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); scIO.unobserve(e.target); } });
+    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+    scs.forEach(function (c) { scIO.observe(c); });
+  }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   var ticking = false;
   function frame() {
@@ -86,7 +111,13 @@
   document.querySelectorAll("[data-until]").forEach(function (el) {
     if (new Date(el.getAttribute("data-until") + "T23:59:59") < today) el.hidden = true;
   });
+  var vtFirst = true;
   function show() {
+    var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (vtFirst || rm || !document.startViewTransition) { vtFirst = false; applyView(); }
+    else document.startViewTransition(applyView);
+  }
+  function applyView() {
     var id = (location.hash || "#home").slice(1);
     var target = anchor[id] || null;
     if (alias[id]) id = alias[id];
@@ -95,8 +126,7 @@
     nav.querySelectorAll("a").forEach(function (a) {
       if (a.getAttribute("href") === "#" + id || has(a.getAttribute("data-also"), id)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
-    nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
-    menuBtn.textContent = "Menu";
+    closeDrawer(false);
     document.title = titles[id] || "RE.VER ITALIA ETS";
     var tEl = target && document.getElementById(target);
     if (tEl) setTimeout(function () { window.scrollTo(0, tEl.getBoundingClientRect().top + window.scrollY - (hdr.offsetHeight + 8)); }, 0);
@@ -111,16 +141,23 @@
     window.addEventListener("hashchange", show);
     show();
   }
-  menuBtn.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    menuBtn.textContent = open ? "Fermer" : "Menu";
+  /* Menu a scomparsa da destra */
+  menuBtn.addEventListener("click", openDrawer);
+  dClose.addEventListener("click", function () { closeDrawer(); });
+  dBd.addEventListener("click", function () { closeDrawer(); });
+  drawer.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a") : null;
+    if (a && (a.getAttribute("href") || "").charAt(0) === "#") closeDrawer(false);
   });
-  /* Esc chiude il menu su mobile e riporta il focus al pulsante */
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && nav.classList.contains("open")) {
-      nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.textContent = "Menu"; menuBtn.focus();
+    if (!drawer.classList.contains("open")) return;
+    if (e.key === "Escape") { e.preventDefault(); closeDrawer(); return; }
+    if (e.key === "Tab") {
+      var f = Array.prototype.filter.call(drawer.querySelectorAll("a[href], button"), function (x) { return x.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
 
