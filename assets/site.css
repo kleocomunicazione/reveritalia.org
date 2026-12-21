@@ -486,3 +486,16 @@ nav.main { order: 1; }
 .partner .stack p:not(.kind), .brochure-desc { max-width: 68ch; }
 @media (max-width: 370px) { .lang-switch a { font-size: .75rem; } }
 @media (max-width: 520px) { .qr-box { flex-direction: column; align-items: flex-start; } .qr-box img.qr-img { width: 120px; height: 120px; align-self: flex-start; } .qr-box p { max-width: 36ch; } }
+.nw-article .wrap { display: grid; gap: clamp(24px, 4vw, 44px); }
+.nw-hero { margin: 0; }
+.nw-hero img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 60%; border-radius: 8px; display: block; }
+.nw-body { max-width: 68ch; display: grid; gap: 16px; }
+.nw-body p { margin: 0; font-size: 1.1rem; line-height: 1.7; }
+.nw-quote { margin: 8px 0; padding: 4px 0 4px 22px; border-left: 3px solid var(--coppo); }
+.nw-quote p { font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.2; color: var(--verde); }
+.nw-quote cite { display: block; margin-top: 10px; font-style: normal; font-weight: 700; font-size: .9rem; color: var(--ink-soft); }
+.nw-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 14px; }
+.nw-gallery figure { margin: 0; }
+.nw-gallery img, .nw-gallery video { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; display: block; background: var(--ink); }
+.nw-gallery img[src$="p36-miriam.jpg"] { object-position: 50% 50%; }
+.nw-gallery .nw-video video { object-fit: contain; }
