@@ -123,7 +123,7 @@
     if (alias[id]) id = alias[id];
     if (views.indexOf(id) === -1) id = "home";
     views.forEach(function (v) { document.getElementById("v-" + v).hidden = v !== id; });
-    nav.querySelectorAll("a").forEach(function (a) {
+    document.querySelectorAll("#nav a, #hnav a").forEach(function (a) {
       if (a.getAttribute("href") === "#" + id || has(a.getAttribute("data-also"), id)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     closeDrawer(false);
@@ -135,7 +135,7 @@
   }
   var page = document.body.getAttribute("data-page");
   if (page) {
-    nav.querySelectorAll("a").forEach(function (a) { if (a.getAttribute("data-id") === page || has(a.getAttribute("data-also"), page)) a.setAttribute("aria-current", "page"); });
+    document.querySelectorAll("#nav a, #hnav a").forEach(function (a) { if (a.getAttribute("data-id") === page || has(a.getAttribute("data-also"), page)) a.setAttribute("aria-current", "page"); });
     onScroll();
   } else {
     window.addEventListener("hashchange", show);
