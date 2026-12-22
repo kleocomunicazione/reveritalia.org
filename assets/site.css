@@ -705,7 +705,7 @@ header.site .lang-switch a { border-radius: 3px; }
 section { padding-block: clamp(56px, 8vw, 112px); }
 #galleria-hb { padding-block: clamp(40px, 6vw, 64px) 0; }
 .pmeta div { align-content: start; }
-footer.site .social { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+footer.site ul.social { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 600px) {
   .btns { flex-direction: column; align-items: stretch; }
   .btns .btn, .way > .btn, .tk-main .btn, .form-card button[type="submit"] { width: 100%; justify-content: center; text-align: center; }
@@ -716,5 +716,23 @@ footer.site .social { flex-direction: row; flex-wrap: wrap; gap: 8px; }
   .qr-box { flex-direction: column; align-items: center; text-align: center; }
   .qr-box img.qr-img { align-self: center !important; }
   .qr-box p, .support-hb .qr-box p { max-width: 34ch; text-align: center; }
+  .mail-box { align-items: stretch; }
+  .mail-box .copy-btn { padding-inline: 16px; }
   .mail-box { justify-content: center; }
+}
+#v-sostienici .tk-main { padding: clamp(28px, 4vw, 48px); }
+#v-sostienici .tk-stub { padding: clamp(28px, 3.5vw, 44px); }
+#v-sostienici .tk-iban { padding: 18px 20px; }
+.qr-box { padding: 20px; gap: 20px; }
+.support-hb { padding: clamp(24px, 4vw, 44px); }
+.support-hb .way { padding: clamp(24px, 3vw, 30px); }
+.doc-dl { padding: clamp(24px, 3.5vw, 32px) !important; }
+@media (max-width: 820px) {
+  #v-sostienici .tk-main { padding: 30px 26px calc(var(--notch) + 22px); }
+  #v-sostienici .tk-stub { padding: calc(var(--notch) + 18px) 26px 32px; }
+}
+@media (max-width: 600px) {
+  .qr-box { padding: 22px; }
+  #sec-eventi #ev-next .ecard { padding: 26px; }
+  .form-card { padding: 26px !important; }
 }
