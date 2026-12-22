@@ -695,10 +695,26 @@ header.site .lang-switch a { border-radius: 3px; }
 #v-sostienici .tk-iban { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 6px 0 2px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; max-width: 620px; }
 #v-sostienici .tk-iban > div { min-width: 0; }
 #v-sostienici .tk-iban .wide { grid-column: 1 / -1; }
-#v-sostienici .tk-iban dt { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+#v-sostienici .tk-iban dt { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
 #v-sostienici .tk-iban dd { margin: 3px 0 0; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 #v-sostienici .tk-iban .code { font-family: var(--display); font-size: 1.2rem; letter-spacing: .05em; color: var(--verde); user-select: all; }
 #v-sostienici .tk-iban .copy-btn { padding: 6px 12px; font-size: .8rem; color: var(--verde); }
 @media (max-width: 520px) { #v-sostienici .tk-iban { grid-template-columns: 1fr; } }
 .support-hb .qr-box { background: var(--calce); }
 #v-sostienici .tk-stub .qr-box a { color: var(--germ) !important; }
+section { padding-block: clamp(56px, 8vw, 112px); }
+#galleria-hb { padding-block: clamp(40px, 6vw, 64px) 0; }
+.pmeta div { align-content: start; }
+footer.site .social { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 600px) {
+  .btns { flex-direction: column; align-items: stretch; }
+  .btns .btn, .way > .btn, .tk-main .btn, .form-card button[type="submit"] { width: 100%; justify-content: center; text-align: center; }
+  #v-sostienici .tk-stub { justify-items: center; text-align: center; }
+  #v-sostienici .tk-stub .qr-box { align-items: center; }
+  #v-sostienici .tk-stub .qr-box p { margin-inline: auto; }
+  #v-sostienici .tk-stub .qr-box img.qr-img { align-self: center; }
+  .qr-box { flex-direction: column; align-items: center; text-align: center; }
+  .qr-box img.qr-img { align-self: center !important; }
+  .qr-box p, .support-hb .qr-box p { max-width: 34ch; text-align: center; }
+  .mail-box { justify-content: center; }
+}
