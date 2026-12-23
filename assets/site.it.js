@@ -3,8 +3,8 @@
   var root = document.documentElement;
   var reduce = !root.classList.contains("anim");
   var views = ["home", "chi-siamo", "cosa-facciamo", "progetti", "news-eventi", "manara", "hearing-and-beyond", "news-palestina-36", "collabora", "sostienici", "privacy"];
-  var alias = { modulo: "collabora", cookie: "privacy", "sostieni-hb": "hearing-and-beyond", "galleria-hb": "hearing-and-beyond", "galleria-mostro": "news-eventi", "galleria-aquiloni": "news-eventi", "galleria-mariam": "news-eventi", "evento-aquiloni-perugia": "news-eventi", "evento-palestina-36": "news-eventi", "evento-pranzo-amicizia": "news-eventi", "campagna-hb": "sostienici", "come-donare": "sostienici", manifesto: "chi-siamo", "manifesto-en": "chi-siamo", "progetti-eventi": "progetti", eventi: "news-eventi", evento: "news-eventi", partnership: "chi-siamo", contatti: "collabora", trasparenza: "sostienici" };
-  var anchor = { eventi: "sec-eventi", modulo: "modulo", cookie: "cookie", "sostieni-hb": "sostieni-hb", "galleria-hb": "galleria-hb", "galleria-mostro": "galleria-mostro", "galleria-aquiloni": "galleria-aquiloni", "galleria-mariam": "galleria-mariam", "evento-aquiloni-perugia": "evento-aquiloni-perugia", "evento-palestina-36": "evento-palestina-36", "evento-pranzo-amicizia": "evento-pranzo-amicizia", "campagna-hb": "campagna-hb", "come-donare": "come-donare", manifesto: "manifesto", "manifesto-en": "manifesto" };
+  var alias = { modulo: "collabora", cookie: "privacy", "sostieni-hb": "hearing-and-beyond", "galleria-hb": "hearing-and-beyond", "galleria-mostro": "news-eventi", "galleria-aquiloni": "news-eventi", "galleria-mariam": "news-eventi", "evento-aquiloni-perugia": "news-eventi", "evento-palestina-36": "news-eventi", "evento-pranzo-amicizia": "news-eventi", "campagna-hb": "sostienici", "campagna-manara": "sostienici", "modulo-idea": "collabora", "modulo-bando": "collabora", "modulo-organizzazioni": "collabora", "modulo-competenze": "collabora", "come-donare": "sostienici", manifesto: "chi-siamo", "manifesto-en": "chi-siamo", "progetti-eventi": "progetti", eventi: "news-eventi", evento: "news-eventi", partnership: "chi-siamo", contatti: "collabora", trasparenza: "sostienici" };
+  var anchor = { eventi: "sec-eventi", modulo: "modulo", cookie: "cookie", "sostieni-hb": "sostieni-hb", "galleria-hb": "galleria-hb", "galleria-mostro": "galleria-mostro", "galleria-aquiloni": "galleria-aquiloni", "galleria-mariam": "galleria-mariam", "evento-aquiloni-perugia": "evento-aquiloni-perugia", "evento-palestina-36": "evento-palestina-36", "evento-pranzo-amicizia": "evento-pranzo-amicizia", "campagna-hb": "campagna-hb", "campagna-manara": "campagna-manara", "modulo-idea": "modulo", "modulo-bando": "modulo", "modulo-organizzazioni": "modulo", "modulo-competenze": "modulo", "come-donare": "come-donare", manifesto: "manifesto", "manifesto-en": "manifesto" };
   var titles = { home: "RE.VER ITALIA ETS | Innovazione sociale ad Assisi", "chi-siamo": "Chi siamo | RE.VER", "cosa-facciamo": "Cosa facciamo | RE.VER", progetti: "Progetti | RE.VER", "news-eventi": "News ed eventi | RE.VER", manara: "MANARA, educazione a Gaza | RE.VER", "hearing-and-beyond": "Hearing & Beyond, Vietnam | RE.VER", "news-palestina-36": "Palestina 36, tutto esaurito | RE.VER", collabora: "Collabora con noi | RE.VER", sostienici: "Sostienici | RE.VER", privacy: "Privacy e cookie | RE.VER" };
   var nav = document.getElementById("nav");
   var menuBtn = document.getElementById("menu-btn");
@@ -133,6 +133,12 @@
     else window.scrollTo(0, 0);
     onScroll();
   }
+  /* Dalle schede di Collabora: argomento del modulo gia' selezionato */
+  function pickTopic() {
+    var n = { "#modulo-idea": 1, "#modulo-bando": 2, "#modulo-organizzazioni": 3, "#modulo-competenze": 4 }[location.hash];
+    var sel = document.getElementById("cf-type"); if (n && sel) sel.selectedIndex = n;
+  }
+  window.addEventListener("hashchange", pickTopic); pickTopic();
   var page = document.body.getAttribute("data-page");
   if (page) {
     document.querySelectorAll("#nav a, #hnav a").forEach(function (a) { if (a.getAttribute("data-id") === page || has(a.getAttribute("data-also"), page)) a.setAttribute("aria-current", "page"); });
