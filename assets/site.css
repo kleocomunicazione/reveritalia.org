@@ -757,3 +757,11 @@ footer.site ul.social { display: flex; flex-direction: row; flex-wrap: wrap; gap
 .dn-acct .code { font-size: 1.05rem; letter-spacing: .03em; }
 @media (max-width: 520px) { .dn-acct dl { grid-template-columns: minmax(0, 1fr); } .dn-acct dl > div:nth-child(2) { grid-row: auto; } }
 @media (max-width: 600px) { .dn-acct { padding: 24px; } .dn-alt { padding: 28px 26px; } }
+.dn-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; padding: clamp(26px, 3.5vw, 40px); border-radius: 6px; background: var(--verde); color: var(--calce); margin-bottom: clamp(36px, 5vw, 56px); }
+.dn-card > div { display: grid; gap: 10px; max-width: 64ch; }
+.dn-card h3, .dn-card p { margin: 0; color: var(--calce); }
+.dn-card h3 { font-size: 1.45rem; }
+.dn-card .btn.primary { background: var(--rosa); color: var(--verde); border-color: var(--rosa); }
+.dn-card .btn.primary:hover { background: var(--calce); border-color: var(--calce); }
+.dn-sub { margin: 0 0 clamp(18px, 2.5vw, 24px); font-size: 1.45rem; color: var(--verde); }
+@media (max-width: 600px) { .dn-card { padding: 28px 26px; } .dn-card .btn { width: 100%; justify-content: center; } }
